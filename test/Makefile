@@ -18,7 +18,38 @@ CMPCMD = $(shell if [ $(SYSTEM) = MINGW ]; then echo $(OBJDIR)/$(CMP).exe; else 
 all:	test
 
 clean:
-	@echo "no cleaning in test directory"
+	@echo "cleaning in test directory"
+	@rm -f AggImage.bmp
+	@rm -f AggImage000.bmp
+	@rm -f AggImage001.bmp
+	@rm -f AggImage002.bmp
+	@rm -f AggImage003.bmp
+	@rm -f AggImage004.bmp
+	@rm -f F01_200_TT10.jb2
+	@rm -f F01_200_TT10_TT00.bmp
+	@rm -f F01_200_TT9.jb2
+	@rm -f F01_200_TT9_TT00.bmp
+	@rm -f ImageResiDec000.bmp
+	@rm -f ImageResiDec001.bmp
+	@rm -f ImageResiDec002.bmp
+	@rm -f ImageResiEnc000.bmp
+	@rm -f codeStreamTest1_TT1_TT00.bmp
+	@rm -f codeStreamTest1_TT1_TT01.bmp
+	@rm -f codeStreamTest1_TT1_TT02.bmp
+	@rm -f codeStreamTest1_TT2.jb2
+	@rm -f codeStreamTest1_TT2_TT00.bmp
+	@rm -f codeStreamTest1_TT3.jb2
+	@rm -f codeStreamTest1_TT3_TT00.bmp
+	@rm -f codeStreamTest1_TT4.jb2
+	@rm -f codeStreamTest1_TT4_TT00.bmp
+	@rm -f codeStreamTest1_TT5.jb2
+	@rm -f codeStreamTest1_TT5_TT00.bmp
+	@rm -f codeStreamTest1_TT7.jb2
+	@rm -f codeStreamTest1_TT7_TT00.bmp
+	@rm -f codeStreamTest2_TT6.jb2
+	@rm -f codeStreamTest2_TT6_TT00.bmp
+	@rm -f codeStreamTest3_TT8.jb2
+	@rm -f codeStreamTest3_TT8_TT00.bmp
 
 test: $(APPCMD) $(CMPCMD)
 	@echo "T1: no parameter file test"
