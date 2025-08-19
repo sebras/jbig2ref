@@ -286,6 +286,7 @@ struct StreamChain_s *MQ_RefinementEncImage( struct Image_s *RefImage, struct Im
 			case 2:	CX=0x0271;	break;
 			default:CX=0x02c5;	break;
 			}
+			i = 0;
 			str = Enc_MQ(str, codec, D0_[i], CX, 0 );
 			LTP ^= D0_[i];
 			if(!LTP){
