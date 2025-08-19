@@ -218,7 +218,7 @@ int main( int argc, char **argv )
 		if( !(strcmp(fileForm1,"tif") && strcmp(fileForm1,"TIF")) ){
 			strcat(fname1,".tif");
 			if( NULL == (rImage = (Image_s *)LoadTif(fname1)) ){
-				printf("input file open error/n");
+				printf("input file open error\n");
 				return	EXIT_FAILURE;
 			}
 			ImagePage->Image = (struct Image_s *)Jb2_ImageBit1ToChar(rImage);
@@ -226,7 +226,7 @@ int main( int argc, char **argv )
 		else if( !(strcmp(fileForm1,"bmp") && strcmp(fileForm1,"BMP")) ){
 			strcat(fname1,".bmp");
 			if( NULL == (rImage=(struct Image_s *)LoadBmp(fname1 )) ){
-				printf("input file open error/n");
+				printf("input file open error\n");
 			}
 			ImagePage->Image = (struct Image_s *)Jb2_ImageBit1ToChar(rImage);
 		}
