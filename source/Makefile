@@ -5,21 +5,21 @@
 
 INCLUDES = -I./ -I../include
 
-C_OPT = -DNDEBUG -Wall -Wno-uninitialized -Wno-deprecated $(KDU_GLIBS)
+ifeq ($(build),release)
+C_OPT = -O2
+else
+C_OPT = -O0 -g -fno-omit-frame-pointer
+endif
 
-CFLAGS = $(INCLUDES) $(C_OPT) $(DEFINES)
+CFLAGS = -std=c99 $(INCLUDES) $(C_OPT) -Wall -Wno-uninitialized -Wno-deprecated $(KDU_GLIBS) $(DEFINES)
 LIBS = -lm -lpthread # You may comment out "-lpthreads" if coresys were non thread.
 
 .SUFFIXES: .o .c .cpp
 
 .cpp.o:
-	$(CXX) -DNDEBUG -O2 $(CFLAGS) -o $@ -c $<
+	$(CXX) $(CFLAGS) -o $@ -c $<
 .c.o:
-	$(CC) -O2 -DNDEBUG -std=c99 $(CFLAGS) -o $@ -c $<
-.cpp.g:
-	$(CXX) -g $(CFLAGS) -o $@ -c $<
-.c.g:
-	$(CC) -g -std=c99 $(CFLAGS) -o $@ -c $<
+	$(CC) $(CFLAGS) -o $@ -c $<
 
 APP = jbig2
 JZ1 = jb2z1
