@@ -227,6 +227,7 @@ int main( int argc, char **argv )
 			strcat(fname1,".bmp");
 			if( NULL == (rImage=(struct Image_s *)LoadBmp(fname1 )) ){
 				printf("input file open error\n");
+				return	EXIT_FAILURE;
 			}
 			ImagePage->Image = (struct Image_s *)Jb2_ImageBit1ToChar(rImage);
 		}
