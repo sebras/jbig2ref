@@ -428,7 +428,7 @@ struct Jbig2Parameter_s *Jb2ParamInit( char *fname_ini, struct ImageChain_s *Ima
 									TextRegion->Col[kkk*3+1] = data;
 									fscanf(fp,"%d\n", &data);
 									TextRegion->Col[kkk*3+2] = data;
-								}					
+								}
 							}
 							else if( !strcmp(mode, "-RefCorner") ){
 								fscanf(fp,"%d\n", &data);
@@ -495,7 +495,7 @@ struct Jbig2Parameter_s *Jb2ParamInit( char *fname_ini, struct ImageChain_s *Ima
 					else if( !strcmp(mode, "-Gen") || (!strcmp(mode, "-gen")) ){
 						fscanf(fp,"%s", mode);
 						if( !strcmp(mode, "-Seg") ){
-							fscanf(fp,"%d\n", &SegNo);				
+							fscanf(fp,"%d\n", &SegNo);
 							Jb2Param->GenRegion = GenRegionCreate(Jb2Param->GenRegion);
 							Jb2Param->GenRegion->SegNo = SegNo;
 							Jb2Param->NumberOfSegments++;
@@ -887,7 +887,7 @@ void TextRegion_Initiate(struct	TextRegionSegment_s *TextRegion)
 	TextRegion->SegmentDataLength=0;
 	TextRegion->SegmentType=IMMEDIATE_LOSLESS_TEXT_REGION;
 
-	TextRegion->RegionSegmentBitmapWidth=0;	
+	TextRegion->RegionSegmentBitmapWidth=0;
 	TextRegion->RegionSegmentBitmapHeight=0;
 	TextRegion->RegionSegmentXlocation=0;
 	TextRegion->RegionSegmentYlocation=0;
@@ -899,7 +899,7 @@ void TextRegion_Initiate(struct	TextRegionSegment_s *TextRegion)
 	TextRegion->RefCorner=0;
 	TextRegion->Transposed=0;
 	TextRegion->SbCombOp=JBIG2_OR;
-	TextRegion->SbDefPixel=0;	
+	TextRegion->SbDefPixel=0;
 	TextRegion->SbDsOffset=3;
 	TextRegion->SbrTemplate=0;
 	TextRegion->HuffFsSelection=0;

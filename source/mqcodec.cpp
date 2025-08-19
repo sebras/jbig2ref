@@ -70,7 +70,7 @@ void InitMQ_Codec( struct mqcodec_s *codec, struct StreamChain_s *str, byte4 num
 	codec->numCX = numCX;
 	memset(codec->index,0,sizeof(uchar)*numCX);
 	if(KindOfCode==JPEG2000){
-		CX=18;		
+		CX=18;
 		codec->index[CX]=46;	//CX_UNI
 		CX=16;
 		codec->index[CX]=3;		//CX_RUN
@@ -184,7 +184,7 @@ uchar Dec_MQ( struct StreamChain_s *str, struct mqcodec_s *codec, byte4 CX, byte
 				codec->index[ CX ] = (uchar)( ((QeIndexTable[index]>>16)&0xff) | MPS_D);
 			}
 		}
-		else	Di = MPS_D;																// D3 MPS 
+		else	Di = MPS_D;																// D3 MPS
 	}
 
 	//Renorm
@@ -226,7 +226,7 @@ struct StreamChain_s *MQ_flush(struct mqcodec_s *codec, struct StreamChain_s *st
 	}
 	codec->Creg <<= codec->ctreg;
 	str = MQ_ByteOut(codec, str);
-		
+
 	return	str;
 }
 
@@ -256,7 +256,7 @@ struct StreamChain_s *MQ_ByteOut(struct mqcodec_s *codec, struct StreamChain_s *
 		if (codec->B_buf == 0xff)
 			FF_flag=1;	//
 		else							FF_flag=0;
-		
+
 	}
 
 	str->buf[str->cur_p]=codec->B_buf;

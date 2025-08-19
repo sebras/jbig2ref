@@ -187,7 +187,7 @@ int main( int argc, char **argv )
 				fname3[0] = 0x30+Counter10;
 				fname3[1] = 0x30+Counter00;
 				strcpy(fname2, fname4);
-				strcat(fname2, fname3); 
+				strcat(fname2, fname3);
 				strcat(fname2,".bmp");
 				SaveBmp777( fname2, rImagePage->Image);
 				rImagePage = rImagePage->child;
@@ -203,7 +203,7 @@ int main( int argc, char **argv )
 				fname3[0] = 0x30+Counter10;
 				fname3[1] = 0x30+Counter00;
 				strcpy(fname2, fname4);
-				strcat(fname2, fname3); 
+				strcat(fname2, fname3);
 				strcat(fname2,".tif");
 				SaveTiff(1, (rImagePage->Image->tbx1-rImagePage->Image->tbx0), (rImagePage->Image->tbx1-rImagePage->Image->tbx0), (rImagePage->Image->tby1-rImagePage->Image->tby0), 1, fname2, rImagePage->Image, 0);
 				rImagePage = rImagePage->child;

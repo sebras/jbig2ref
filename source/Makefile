@@ -3,7 +3,7 @@
 # by Junichi HARA
 
 
-INCLUDES = -I./ -I../include 
+INCLUDES = -I./ -I../include
 
 C_OPT = -DNDEBUG -Wall -Wno-uninitialized -Wno-deprecated $(KDU_GLIBS)
 

@@ -86,7 +86,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 #define	ZERO6 122				/* DUMY*/
 #define PAD  123                /*  */
 #define	EOLp1 124
-#define	RTC	  125				/**/	
+#define	RTC	  125				/**/
 
 
 #define	NumTerminateCode 64
@@ -213,7 +213,7 @@ static byte4 ControlCode[NumControlCode][3]={
 {	EOL,	1,	12	},//119
 {	EOL0,	2,	13	},//120
 {	EOL1,	3,	13	},//121
-{	ZERO6,  0,	6   },//122  Dummy 
+{	ZERO6,  0,	6   },//122  Dummy
 {	 PAD,	0,	12	}/*,//123
 {	EOLp1, 1,	6	}*/};//124 ZERO6+EOLp1=EOL
 
@@ -334,7 +334,7 @@ typedef struct T4T6Codec_s{
 	uchar	*rbuf;
 	uchar	mode;
 	uchar	ddim;
-	uchar	codk; 
+	uchar	codk;
 	uchar	codkcnt;
 	uchar	lsbmsbFirst;
 } T4T6Codec_t;
@@ -363,7 +363,7 @@ struct	StreamChain_s *T4T6Encmain(struct StreamChain_s *str, struct Image_s *Ima
 void	CodInit( byte4 width, byte4 k_para, uchar coding, struct T4T6Codec_s *c);
 struct	StreamChain_s *CodLine(struct T4T6Codec_s *c, struct StreamChain_s *str, struct Huff_Table_s *Huff);
 struct	StreamChain_s *CodEnd(struct T4T6Codec_s *c, struct StreamChain_s *str, struct Huff_Table_s *Huff);
-void	Cinit_white(char *cod);	
+void	Cinit_white(char *cod);
 void	Cinit_black(char *cod);
 void	Cinit_2dim(char *cod);
 struct	StreamChain_s *Cwr_code(int code_no, /*char *cod, FILE *fpout,*/ struct StreamChain_s *str, struct Huff_Table_s *Huff );
@@ -372,7 +372,7 @@ struct	StreamChain_s *Cmh(int length, int worb, /*char *cod, FILE *fpout,*/ stru
 byte4	Cdetchg(int ptrmax, int sptr, int sworb, uchar *buf);
 void	Cdetab( byte4 ptrmax, int *a0, int *a1, int *a2, int *b1, int *b2, uchar *lbuf, uchar *rbuf );
 struct	StreamChain_s *Cdim2( byte4 dots, uchar *lbuf, uchar *rbuf, struct StreamChain_s *str, struct Huff_Table_s *Huff );
-byte4	getlin( struct T4T6Codec_s *c, struct Image_s *Image, byte4 jjj); 
+byte4	getlin( struct T4T6Codec_s *c, struct Image_s *Image, byte4 jjj);
 void	para_errEnc(void);
 byte4	CheckFill_EOL(struct T4T6Codec_s *c, struct StreamChain_s *str, struct Huff_Table_s *Huff  );
 byte4	CheckRTC(struct T4T6Codec_s *codec, struct StreamChain_s *str, struct Huff_Table_s *Huff, uchar lsbmsbFirst );
@@ -382,7 +382,7 @@ struct Huff_Table_s *HuffCreate(uchar ENCDEC);
 
 struct StreamChain_s *StreamBitWrite_LSBFirst(ubyte4 data, byte4 BitLength, struct StreamChain_s *str, byte4 buf_length);
 
-int  DecLine(struct T4T6Codec_s *codec, struct StreamChain_s *str, struct Huff_Table_s *Huff ); 
+int  DecLine(struct T4T6Codec_s *codec, struct StreamChain_s *str, struct Huff_Table_s *Huff );
 int  DFindEOL(struct T4T6Codec_s *codec, struct StreamChain_s *str, struct Huff_Table_s *Huff );
 void DecInit( byte4 width, byte4 height, uchar coding, uchar lsbmsbFirst, struct T4T6Codec_s *codec );
 void para_errDec(void);

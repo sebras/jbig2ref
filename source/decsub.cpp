@@ -85,7 +85,7 @@ struct	Image_s *T4T6DecMain( struct Image_s *Image, struct StreamChain_s *str, u
 			ImageD = Put_LineData( ImageD, lsbmsbFirst, codec );
 			result = CheckRTC( codec, str, Huff, lsbmsbFirst );
 		}
-		Ref_StuffBits(str, NoDiscard );	
+		Ref_StuffBits(str, NoDiscard );
 
 		Image = ImageCreate(NULL, codec->width, codec->ln, 0, codec->width, 0, codec->height, CHAR);
 		D_TS = (uchar *)Image->data;
@@ -113,14 +113,14 @@ struct	Image_s *T4T6DecMain( struct Image_s *Image, struct StreamChain_s *str, u
 		}
 		if( RTC==CheckRTC( codec, str, Huff, lsbmsbFirst )){
 			if(RTC==CheckRTC( codec, str, Huff, lsbmsbFirst )){
-				Ref_StuffBits(str, NoDiscard);	
+				Ref_StuffBits(str, NoDiscard);
 			}
 			else
-				Ref_StuffBits(str, NoDiscard);	
+				Ref_StuffBits(str, NoDiscard);
 		}
 		else
-			Ref_StuffBits(str, NoDiscard);	
-	
+			Ref_StuffBits(str, NoDiscard);
+
 		return	Image;
 	}
 }
@@ -135,7 +135,7 @@ struct ImageChain_s *Put_LineData( struct ImageChain_s *Parent, uchar mode, stru
 	byte4	i;
 	byte4	bdata = 0;
 	uchar	*D_;
-	struct ImageChain_s *ImageC;	
+	struct ImageChain_s *ImageC;
 
 	ImageC = ImageChainCreate( Parent );
 	ImageC->Image = ImageCreate( NULL, codec->width, 1, 0, codec->width, 0, 1, BIT1);
@@ -148,7 +148,7 @@ struct ImageChain_s *Put_LineData( struct ImageChain_s *Parent, uchar mode, stru
 				bdata = 0;
 			}
 		}
-		if((i & 0x7) != 0) 
+		if((i & 0x7) != 0)
 			ImageC->Image->data[i/8] = bdata;
 	}
 	else if(mode==MSBFirst){
@@ -186,7 +186,7 @@ void DecInit( byte4 width, byte4 height, uchar coding, uchar lsbmsbFirst, struct
 	memset(codec->rbuf, 0, codec->width);
 }
 
-byte4	DecLine( struct T4T6Codec_s *codec, struct StreamChain_s *str, struct Huff_Table_s *Huff) 
+byte4	DecLine( struct T4T6Codec_s *codec, struct StreamChain_s *str, struct Huff_Table_s *Huff)
 {
 	byte4	result;
 
@@ -260,7 +260,7 @@ byte4 DecMRLine( struct T4T6Codec_s *codec, struct StreamChain_s *str, struct Hu
 			printf("¥n");
 #endif
 			break;
-		case V0: 
+		case V0:
 #if T4T6_DEBUG01
 			printf(",[V0 a0=%d b1=%d b2=%d]¥n",a0,b1,b2);
 #endif
@@ -338,7 +338,7 @@ void DDetchg( char color, byte4 *a0, byte4 *b1, byte4 *b2, struct T4T6Codec_s *c
 	uchar	D;
 
 	sptr = *a0;
-	while( (D=get_olddat(sptr, codec->rbuf)) != color) { 
+	while( (D=get_olddat(sptr, codec->rbuf)) != color) {
 		sptr++;
 		if (sptr >= codec->width) {
 			*b1 = codec->width;
@@ -380,7 +380,7 @@ byte4 DecMHRun( char color, struct T4T6Codec_s *codec, struct StreamChain_s *str
 	byte4	i;
 	byte4	run;
     while( codec->count < codec->width ){
-		run = DecMHCode( color, codec, str, Huff ); //terminate and makeup both 
+		run = DecMHCode( color, codec, str, Huff ); //terminate and makeup both
 		if(run>63){
 			//terminate after makeup
 			run += DecMHCode( color, codec, str, Huff );

@@ -69,10 +69,10 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 static ubyte4 QeIndexTable[47] = {
 				//index	//nlps	//nmps	//Qe	//swich
 0x81015601,	//	0			1		1	5601	1
-0x06023401,//	1			6		2	3401	
+0x06023401,//	1			6		2	3401
 0x09031801,//	2			9		3	1801
 0x0C040AC1,//	3			C		4	0AC1
-0x1D050521,//	4			1D		5	0521	
+0x1D050521,//	4			1D		5	0521
 0x21260221,//	5			21		26	0221
 0x86075601,//	6			6		7	5601	1
 0x0E085401,//	7
@@ -126,7 +126,7 @@ typedef struct mqcodec_s{
 	ubyte4	Creg;		//0 The C register.
 	uchar	*CX;		//8 The Context. for both encoder and decoder
 	uchar	*index;		//12 The state index.
-	byte4	Areg;		//16 The A register. 
+	byte4	Areg;		//16 The A register.
 	uchar	ctreg;		//18 The CT register. for both encoder and decoder
 	uchar	B_buf;		//19 The byte buffer (i.e., the B variable in the standard). for only encoder
 	char	first_flag;	//20

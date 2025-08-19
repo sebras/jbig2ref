@@ -113,11 +113,11 @@ struct StreamChain_s *SegmentEncode( struct StreamChain_s *str, struct Jbig2Para
 		str = Stream4ByteWrite(str, Seg[j].SegNo, str->buf_length, BIG_ENDIAN);//Segment number 7.2
 		SegmentHeaderFlags = Seg[j].PageAssociationSize | Seg[j].SegmentType;//Segment header flags 7.2.3
 		str = Stream1ByteWrite(str, SegmentHeaderFlags, str->buf_length);
-		str = Stream1ByteWrite(str, 0, str->buf_length);//Referred-to segment count and retention flags 7.2.4 
+		str = Stream1ByteWrite(str, 0, str->buf_length);//Referred-to segment count and retention flags 7.2.4
 		if(Seg[j].PageAssociationSize)
 			str = Stream4ByteWrite( str, Seg[j].PageAssociate, str->buf_length, BIG_ENDIAN);
 		else
-			str = Stream1ByteWrite( str, (uchar)Seg[j].PageAssociate, str->buf_length );		
+			str = Stream1ByteWrite( str, (uchar)Seg[j].PageAssociate, str->buf_length );
 		//Segment Data Length
 		str = Stream4ByteWrite( str, Seg[j].SegmentDataLength, str->buf_length, BIG_ENDIAN);
 		switch(Seg[j].SegmentType){
@@ -414,7 +414,7 @@ struct StreamChain_s *SymbolDictionarySegmentEnc( struct SymbolDictionarySegment
 						RefID = ImageSym->RefID;
 						RefDx = ImageSym->RDx;
 						RefDy = ImageSym->RDy;
-						ImageSym = Jb2_ImageChainSearch( ImageSym, RefID ); 
+						ImageSym = Jb2_ImageChainSearch( ImageSym, RefID );
 						RefImage = ImageSym->Image;
 						str = MQ_EncIntegerIAID( RefID, str, codec, SymbolCodeLength, IAID );	//IAID
 						str = MQ_EncInteger( RefDx, str, codec, IARDX );	//IAID
@@ -428,7 +428,7 @@ struct StreamChain_s *SymbolDictionarySegmentEnc( struct SymbolDictionarySegment
 						SymbolCount++;
 					}
 				}
-				//When RefAggnInst, number of symbol is fixed. So "OOB" should not occered. 
+				//When RefAggnInst, number of symbol is fixed. So "OOB" should not occered.
 				//str = MQ_EncInteger( OOB, str, codec, IADW );//Width Loop End need OOB.
 			}
 			str = MQ_EncInteger( 0, str, codec, IAEX );//IAEX
@@ -459,7 +459,7 @@ struct StreamChain_s *SymbolDictionarySegmentEnc( struct SymbolDictionarySegment
 				if(kkk==0)	DeltaHeight = Height[0];
 				else		DeltaHeight = Height[kkk]-Height[kkk-1];
 				str = JBIG2_HuffEnc( DeltaHeight, str, &Huff[H_No_Huff] );
-					
+
 				for(jjj=0 ; jjj<numWidth[kkk] ; jjj++){
 					if(jjj==0)	DeltaWidth = Width[kkk][0];
 					else		DeltaWidth = Width[kkk][jjj] - Width[kkk][jjj-1];
@@ -483,7 +483,7 @@ struct StreamChain_s *SymbolDictionarySegmentEnc( struct SymbolDictionarySegment
 					for( jjj=0 ; jjj<numWidth[kkk] ; jjj++ )
 						TotalWidth+=Width[kkk][jjj];
 					xbyte = ceil2(TotalWidth,8);
-					tempD = new  uchar [TotalWidth*Height[kkk] ]; 
+					tempD = new  uchar [TotalWidth*Height[kkk] ];
 					for( j=0 ; j<Height[kkk] ; j++ ){
 						for( i=0 ; i<TotalWidth ; i++ ){
 						}
@@ -566,7 +566,7 @@ struct StreamChain_s *TextRegionSegmentEnc( struct StreamChain_s *str, struct Te
 	tempD |= ((TextRegion->SbDsOffset & 0x1f) <<10 );
 	tempD |= ((TextRegion->SbrTemplate & 1)<<15 );
 	str = Stream2ByteWrite( str, (ubyte2)tempD, str->buf_length, BIG_ENDIAN );
-	
+
 	if(TextRegion->Huff){
 		tempD = Ref_2Byte(str);
 		tempD  =  (TextRegion->HuffFsSelection&3);
@@ -654,7 +654,7 @@ struct StreamChain_s *TextRegionSegmentEnc( struct StreamChain_s *str, struct Te
 			default:			break;
 			}
 			deltaS = JBIG2_HuffDec(str, &Huff[No_Huff] );
-			Cur_S = deltaS;						//(j-3) "00 0000000" 
+			Cur_S = deltaS;						//(j-3) "00 0000000"
 
 			//Instance T
 			deltaT = Ref_nBits(str, TextRegion->LogSbStrips);
@@ -710,7 +710,7 @@ struct StreamChain_s *TextRegionSegmentEnc( struct StreamChain_s *str, struct Te
 		InitMQ_Codec( codec, str, codec->numCX, ENC, str->buf_length, JBIG2 );
 		//Initial StripT value
 		StripT0=(1<<TextRegion->LogSbStrips); //StripT0 is Base Stripe value.
-		deltaT	 = 1; 
+		deltaT	 = 1;
 		str = MQ_EncInteger( deltaT, str, codec, IADT );//OK
 		StripT = StripT0 * deltaT * (-1);
 		nInstances=0;
@@ -726,7 +726,7 @@ struct StreamChain_s *TextRegionSegmentEnc( struct StreamChain_s *str, struct Te
 					if(FirstS){
 						deltaS=Lx[kkk];
 						str  = MQ_EncInteger( deltaS, str, codec, IAFS );//OK
-						Cur_S = deltaS;	
+						Cur_S = deltaS;
 						FirstS=0;
 					}
 					else{
@@ -767,7 +767,7 @@ struct StreamChain_s *TextRegionSegmentEnc( struct StreamChain_s *str, struct Te
 					if(FirstS){
 						deltaS=Lx[kkk];
 						str  = MQ_EncInteger( deltaS, str, codec, IAFS );//OK
-						Cur_S = deltaS;	
+						Cur_S = deltaS;
 						FirstS=0;
 					}
 					else{
@@ -802,14 +802,14 @@ struct StreamChain_s *TextRegionSegmentEnc( struct StreamChain_s *str, struct Te
 	}
 #if JBIG2_DEBUG05
 	char	fname[256];
-//	strcpy(fname, "ImageTxt_Enc000");	
+//	strcpy(fname, "ImageTxt_Enc000");
 //	fname[14]=0x30+(TxtCounter%10);
 //	fname[13]=0x30+((TxtCounter/10)%10);
 //	fname[12]=0x30+((TxtCounter/100)%10);
 //	strcat(fname, ".bmp");
 //	Jb2_Debug_Print( fname, ImageTxt, 0, TextRegion->ColourExtFlag );
 
-	strcpy(fname, "ImageResiEnc000");	
+	strcpy(fname, "ImageResiEnc000");
 	fname[14]=0x30+(TxtCounter%10);
 	fname[13]=0x30+((TxtCounter/10)%10);
 	fname[12]=0x30+((TxtCounter/100)%10);
@@ -834,10 +834,10 @@ struct StreamChain_s *PageInformationSegmentEnc( struct	PageInformationSegment_s
 	str = Stream4ByteWrite( str, PageInfo->PageBitmapHeight, str->buf_length, BIG_ENDIAN);
 	str = Stream4ByteWrite( str, PageInfo->PageXResolution, str->buf_length, BIG_ENDIAN);
 	str = Stream4ByteWrite( str, PageInfo->PageYResolution, str->buf_length, BIG_ENDIAN);
-	
+
 	PageSegmentFlags = PageInfo->PageEventuallyLossless&1;
 	PageSegmentFlags += ((PageInfo->PageMightContainRefinements&1)<<1);
-	PageSegmentFlags += ((PageInfo->PageDefaultPixelValue&1)<<2); 
+	PageSegmentFlags += ((PageInfo->PageDefaultPixelValue&1)<<2);
 	PageSegmentFlags += ((PageInfo->PageDefaultCombinationOperator&3)<<3);
 	PageSegmentFlags += ((PageInfo->PageRequiersAuxllaryBuffers&1)<<5);
 	PageSegmentFlags += ((PageInfo->PageCombinationOperatorOverRidden&1)<<6);
@@ -856,7 +856,7 @@ struct StreamChain_s *EndOfPageSegmentEnc( struct Jbig2Parameter_s *Jb2Param, st
 	return	str;
 }
 
-//7.4.6 
+//7.4.6
 struct StreamChain_s *ImmediateLosslessGenericRegionSegmentEnc( struct GenericRegionSegment_s *GenRegion, struct StreamChain_s *str, struct ImageChain_s *ImagePage, struct Jb2HuffmanTable_s *Huff, struct mqcodec_s *codec )
 {
 	byte4	j, width, height, x0, y0, x1, y1;
@@ -947,7 +947,7 @@ struct StreamChain_s *ImmediateLosslessGenericRegionSegmentEnc( struct GenericRe
 
 #if JBIG2_DEBUG01
 	char	fname[256];
-	strcpy(fname, "ImagePageResi2");	
+	strcpy(fname, "ImagePageResi2");
 	strcat(fname, ".bmp");
 	Jb2_Debug_Print( fname, ImagePage, 0, 0 );
 #endif

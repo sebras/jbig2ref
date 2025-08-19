@@ -96,7 +96,7 @@ struct Jb2HuffmanTable_s *CreateHuffmanTable( char encdec )
 					iii++;
 				}
 			}
-			CodeLength++;			
+			CodeLength++;
 		}
 
 		//Table_B
@@ -125,7 +125,7 @@ struct Jb2HuffmanTable_s *CreateHuffmanTable( char encdec )
 					iii++;
 				}
 			}
-			CodeLength++;			
+			CodeLength++;
 		}
 		//Table_C
 		No_Huff=2;
@@ -153,7 +153,7 @@ struct Jb2HuffmanTable_s *CreateHuffmanTable( char encdec )
 					iii++;
 				}
 			}
-			CodeLength++;			
+			CodeLength++;
 		}
 
 		//Table_D
@@ -182,7 +182,7 @@ struct Jb2HuffmanTable_s *CreateHuffmanTable( char encdec )
 					iii++;
 				}
 			}
-			CodeLength++;			
+			CodeLength++;
 		}
 
 		//Table_E
@@ -211,7 +211,7 @@ struct Jb2HuffmanTable_s *CreateHuffmanTable( char encdec )
 					iii++;
 				}
 			}
-			CodeLength++;			
+			CodeLength++;
 		}
 
 		//Table_F
@@ -240,7 +240,7 @@ struct Jb2HuffmanTable_s *CreateHuffmanTable( char encdec )
 					iii++;
 				}
 			}
-			CodeLength++;			
+			CodeLength++;
 		}
 
 		//Table_G
@@ -269,7 +269,7 @@ struct Jb2HuffmanTable_s *CreateHuffmanTable( char encdec )
 					iii++;
 				}
 			}
-			CodeLength++;			
+			CodeLength++;
 		}
 
 		//Table_H
@@ -298,7 +298,7 @@ struct Jb2HuffmanTable_s *CreateHuffmanTable( char encdec )
 					iii++;
 				}
 			}
-			CodeLength++;			
+			CodeLength++;
 		}
 
 		//Table_I
@@ -327,7 +327,7 @@ struct Jb2HuffmanTable_s *CreateHuffmanTable( char encdec )
 					iii++;
 				}
 			}
-			CodeLength++;			
+			CodeLength++;
 		}
 
 		//Table_J
@@ -356,7 +356,7 @@ struct Jb2HuffmanTable_s *CreateHuffmanTable( char encdec )
 					iii++;
 				}
 			}
-			CodeLength++;			
+			CodeLength++;
 		}
 
 		//Table_K
@@ -385,7 +385,7 @@ struct Jb2HuffmanTable_s *CreateHuffmanTable( char encdec )
 					iii++;
 				}
 			}
-			CodeLength++;			
+			CodeLength++;
 		}
 
 		//Table_L
@@ -414,7 +414,7 @@ struct Jb2HuffmanTable_s *CreateHuffmanTable( char encdec )
 					iii++;
 				}
 			}
-			CodeLength++;			
+			CodeLength++;
 		}
 
 		//Table_M
@@ -443,8 +443,8 @@ struct Jb2HuffmanTable_s *CreateHuffmanTable( char encdec )
 					iii++;
 				}
 			}
-			CodeLength++;			
-		}	
+			CodeLength++;
+		}
 
 		//Table_N
 		No_Huff=13;
@@ -472,7 +472,7 @@ struct Jb2HuffmanTable_s *CreateHuffmanTable( char encdec )
 					iii++;
 				}
 			}
-			CodeLength++;			
+			CodeLength++;
 		}
 
 		//Table_O
@@ -501,7 +501,7 @@ struct Jb2HuffmanTable_s *CreateHuffmanTable( char encdec )
 					iii++;
 				}
 			}
-			CodeLength++;			
+			CodeLength++;
 		}
 	}
 	else{
@@ -746,7 +746,7 @@ byte4	JBIG2_HuffDec(struct StreamChain_s *str, struct Jb2HuffmanTable_s *Huff)
 	byte4	kkk;
 	byte4	data;
 	byte4	length_K, length_Last;
-	
+
 	kkk=-1;
 	length_Last=0;
 	data=0;

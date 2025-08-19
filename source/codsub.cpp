@@ -84,7 +84,7 @@ struct StreamChain_s *T4T6Encmain( struct StreamChain_s *str, struct Image_s *Im
 
 struct StreamChain_s *CodLine( struct T4T6Codec_s *c, struct StreamChain_s *str, struct Huff_Table_s *Huff )
 {
-	switch(c->mode) { 
+	switch(c->mode) {
 	case MH:
 		str = Cwr_code( EOL, str, Huff );
 		str = Cdim1( c->width, c->lbuf, str, Huff );
@@ -206,7 +206,7 @@ struct Huff_Table_s *HuffCreate(uchar ENCDEC)
 					iii++;
 				}
 			}
-			CodeLength++;			
+			CodeLength++;
 		}
 
 		//Black
@@ -221,7 +221,7 @@ struct Huff_Table_s *HuffCreate(uchar ENCDEC)
 					iii++;
 				}
 			}
-			CodeLength++;			
+			CodeLength++;
 		}
 
 		//Control
@@ -237,7 +237,7 @@ struct Huff_Table_s *HuffCreate(uchar ENCDEC)
 					iii++;
 				}
 			}
-			CodeLength++;			
+			CodeLength++;
 		}
 
 	}
@@ -369,7 +369,7 @@ void	Cdetab( byte4 ptrmax, byte4 *a0, byte4 *a1, byte4 *a2, byte4 *b1, byte4 *b2
 struct StreamChain_s *Cdim2( byte4 width, uchar *lbuf, uchar *rbuf, struct StreamChain_s *str, struct Huff_Table_s *Huff )
 {
 	byte4 a0, a1, a2, b1, b2, worb, length;
-	
+
 	a0 = a1 = a2 = b1 = b2 = -1;
 	while( a0<width ){
 		Cdetab( width, &a0, &a1, &a2, &b1, &b2, lbuf, rbuf );
@@ -390,7 +390,7 @@ struct StreamChain_s *Cdim2( byte4 width, uchar *lbuf, uchar *rbuf, struct Strea
 			}
 			a0 = a1;
 			if(b2 > a1) {
-				if(b1 <= a1) 
+				if(b1 <= a1)
 					b1 = b2;
 				else if(rbuf[a1] != lbuf[a1])
 					b1 = b2;

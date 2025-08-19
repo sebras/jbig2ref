@@ -684,7 +684,7 @@ byte4 MQ_DecIntegerIAID( struct StreamChain_s *str, struct mqcodec_s *codec, byt
 
 #if JBIG2_DEBUG06
 	printf("[MQ_IntegerIAID END]\n");
-#endif	
+#endif
 
 	return	V;
 

@@ -312,7 +312,7 @@ struct StreamChain_s *StreamBitWriteJXR(ubyte4 data, byte4 BitLength, struct Str
 #endif
 
 struct StreamChain_s *ByteStuffOutJXR(struct StreamChain_s *str)
-{	
+{
 	if(str->bits!=8){
 		str->cur_p++;
 		str->total_p++;
@@ -322,7 +322,7 @@ struct StreamChain_s *ByteStuffOutJXR(struct StreamChain_s *str)
 }
 
 struct StreamChain_s *ByteStuffOutJ2K(struct StreamChain_s *str)
-{	
+{
 	if(str->bits!=8){
 		if( (str->bits==0) && (str->buf[str->cur_p]==0xff) ){
 			str->bits=8;
@@ -345,7 +345,7 @@ struct StreamChain_s *ByteStuffOutJ2K(struct StreamChain_s *str)
 }
 
 struct StreamChain_s *ByteStuffOutJPG(struct StreamChain_s *str)
-{	
+{
 	if(str->bits!=8){
 		str->buf[str->cur_p] |= (unsigned char)mask2[str->bits];
 		str->cur_p++;
@@ -470,7 +470,7 @@ struct StreamChain_s *Stream4ByteWrite(struct StreamChain_s *str, ubyte4 byte, b
 		str->total_p++;
 		if(str->cur_p==str->buf_length)
 			str = StreamChainMake(str, str->buf_length, str->stream_type);
-		
+
 		str->buf[str->cur_p]=(uchar)((byte&0x0000ff00)>>8);
 		str->cur_p++;
 		str->total_p++;
@@ -609,7 +609,7 @@ struct StreamChain_s *StreamChainBind(struct StreamChain_s *r, struct StreamChai
 	rC = StreamChainChildSearch(r);
 
 	tP->parent = rC;
-	tC->total_p += rC->total_p; 
+	tC->total_p += rC->total_p;
 
 	rC->child = tP;
 	rC->buf_length = rC->cur_p;
@@ -623,7 +623,7 @@ struct StreamChain_s *StreamChainTruncate(struct StreamChain_s *s , byte4 length
 {
 	struct	StreamChain_s *s_Trunc, *sC, *sP;
 	byte4	length1;
-	
+
 	length1 = length;
 	sP = StreamChainParentSearch(s);
 	sC = StreamChainChildSearch(s);
@@ -715,7 +715,7 @@ byte4 StreamToFile(char *fname, struct StreamChain_s *str)
 	}
 	fwrite(str->buf, sizeof(uchar), str->cur_p, fp);
 	fclose(fp);
-	
+
 	return TRUE;
 }
 
@@ -732,7 +732,7 @@ byte4 StreamChainCounter(struct StreamChain_s *s)
 		b=b->child;
 	}
 	counter+=b->cur_p;
-	
+
 	return counter;
 }
 
@@ -762,7 +762,7 @@ float Ref_Float(struct StreamChain_s *str)
 	uchar	*DD;
 	float	DDD;
 
-	if(str->cur_p+3>=str->buf_length)	
+	if(str->cur_p+3>=str->buf_length)
 		return NULL;
 
 	DD = (uchar *)&DDD;
@@ -838,7 +838,7 @@ void Ref_StuffBits(struct StreamChain_s *str, uchar mode)
 			str->cur_p++;
 			if( (str->buf[str->cur_p] == 0xff) && (str->buf[str->cur_p+1]==0x00) )
 				str->cur_p+=2;
-			else if( (str->buf[str->cur_p-1] == 0xff) && (str->buf[str->cur_p]==0x00) )	
+			else if( (str->buf[str->cur_p-1] == 0xff) && (str->buf[str->cur_p]==0x00) )
 				str->cur_p++;
 		}
 	}
@@ -861,7 +861,7 @@ byte4 DcEnc(struct Image_s *OUT, struct Image_s *IN, byte2 offset, char ccc, cha
 	if(FILTER==1){
 		if(IN->type==CHAR){
 			byte4	*D_TS, *D_;
-			uchar	*S_TS, *S_; 
+			uchar	*S_TS, *S_;
 
 			S_TS = (uchar *)IN->data;
 			D_TS = (byte4 *)OUT->data;
@@ -874,7 +874,7 @@ byte4 DcEnc(struct Image_s *OUT, struct Image_s *IN, byte2 offset, char ccc, cha
 			}
 		}
 		else if(IN->type==BYTE2){
-			byte2	*S_TS, *S_; 
+			byte2	*S_TS, *S_;
 			byte4	*D_TS, *D_;
 
 			S_TS = (byte2 *)IN->data;
@@ -888,7 +888,7 @@ byte4 DcEnc(struct Image_s *OUT, struct Image_s *IN, byte2 offset, char ccc, cha
 			}
 		}
 		else if(IN->type==BYTE4){
-			byte4	*S_TS, *S_; 
+			byte4	*S_TS, *S_;
 			byte4	*D_TS, *D_;
 
 			S_TS = (byte4 *)IN->data;
@@ -905,7 +905,7 @@ byte4 DcEnc(struct Image_s *OUT, struct Image_s *IN, byte2 offset, char ccc, cha
 	else if(FILTER==0){
 		float	*D_TS,*D_;
 		if(IN->type==CHAR){
-			uchar	*S_TS, *S_; 
+			uchar	*S_TS, *S_;
 			S_TS = (uchar *)IN->data;
 			D_TS = (float *)OUT->data;
 			for(j=0 ; j<height; j++){
@@ -917,7 +917,7 @@ byte4 DcEnc(struct Image_s *OUT, struct Image_s *IN, byte2 offset, char ccc, cha
 			}
 		}
 		else if(IN->type==BYTE2){
-			byte2	*S_TS, *S_; 
+			byte2	*S_TS, *S_;
 			S_TS = (byte2 *)IN->data;
 			D_TS = (float *)OUT->data;
 			for(j=0 ; j<height; j++){
@@ -929,7 +929,7 @@ byte4 DcEnc(struct Image_s *OUT, struct Image_s *IN, byte2 offset, char ccc, cha
 			}
 		}
 		else if(IN->type==BYTE4){
-			byte4	*S_TS, *S_; 
+			byte4	*S_TS, *S_;
 			S_TS = (byte4 *)IN->data;
 			D_TS = (float *)OUT->data;
 			for(j=0 ; j<height; j++){
@@ -953,7 +953,7 @@ byte4 DcDec(struct Image_s *OUT, struct Image_s *IN, byte4 offset, char floatMod
 	height = OUT->tby1-OUT->tby0;
 
 	if( (OUT->type==CHAR) && (floatMode==FLOAT4) ){
-		uchar	*D_TS, *D_; 
+		uchar	*D_TS, *D_;
 		float	*S_TS, *S_, temp;
 
 		S_TS = (float *)IN->data;
@@ -970,7 +970,7 @@ byte4 DcDec(struct Image_s *OUT, struct Image_s *IN, byte4 offset, char floatMod
 		}
 	}
 	else if( (OUT->type==CHAR) && (floatMode==BYTE4) ){
-		uchar	*D_TS, *D_; 
+		uchar	*D_TS, *D_;
 		byte4	*S_TS, *S_, temp;
 
 		S_TS = (byte4 *)IN->data;
@@ -987,7 +987,7 @@ byte4 DcDec(struct Image_s *OUT, struct Image_s *IN, byte4 offset, char floatMod
 		}
 	}
 	else if( (OUT->type==BYTE2) && (floatMode==FLOAT4) ){
-		byte2	*D_TS, *D_; 
+		byte2	*D_TS, *D_;
 		float	*S_TS, *S_, temp;
 
 		S_TS = (float *)IN->data;
@@ -1004,7 +1004,7 @@ byte4 DcDec(struct Image_s *OUT, struct Image_s *IN, byte4 offset, char floatMod
 		}
 	}
 	else if( (OUT->type==BYTE2) && (floatMode==BYTE4) ){
-		byte2	*D_TS, *D_; 
+		byte2	*D_TS, *D_;
 		byte4	*S_TS, *S_, temp;
 
 		S_TS = (byte4 *)IN->data;
@@ -1021,7 +1021,7 @@ byte4 DcDec(struct Image_s *OUT, struct Image_s *IN, byte4 offset, char floatMod
 		}
 	}
 	else if( (OUT->type==BYTE4) && (floatMode==FLOAT4) ){
-		byte4	*D_TS, *D_; 
+		byte4	*D_TS, *D_;
 		float	*S_TS, *S_, temp;
 
 		S_TS = (float *)IN->data;
@@ -1036,7 +1036,7 @@ byte4 DcDec(struct Image_s *OUT, struct Image_s *IN, byte4 offset, char floatMod
 		}
 	}
 	else if( (OUT->type==BYTE4) && (floatMode==BYTE4) ){
-		byte4	*D_TS, *D_; 
+		byte4	*D_TS, *D_;
 		byte4	*S_TS, *S_, temp;
 
 		S_TS = (byte4 *)IN->data;
@@ -1327,8 +1327,8 @@ struct Bmp_s *MakeBmp(char BITs, byte4 xpixel, byte4 ypixel)
 	Bmp->BmpInfo->M=0x4d;
 
 	if(BITs==1){
-		Bmp->BmpInfo->offset = 0x36+8;//+0x400; 
-		Bmp->BmpInfo->xwidth = xpixel /8 ; 
+		Bmp->BmpInfo->offset = 0x36+8;//+0x400;
+		Bmp->BmpInfo->xwidth = xpixel /8 ;
 		Bmp->BmpInfo->colorbits = 0x0001;
 		Bmp->BmpInfo->gamma_length = 8;
 		Bmp->BmpInfo->gamma = new uchar [Bmp->BmpInfo->gamma_length];
@@ -1366,7 +1366,7 @@ struct Bmp_s *MakeBmp(char BITs, byte4 xpixel, byte4 ypixel)
 	else{
 		return NULL;
 	}
-	if((Bmp->BmpInfo->xwidth%4)!=0) 
+	if((Bmp->BmpInfo->xwidth%4)!=0)
 		Bmp->BmpInfo->xwidth=((Bmp->BmpInfo->xwidth/4)+1)*4;
 
 	Bmp->BmpInfo->value_of_filesize = Bmp->BmpInfo->xwidth * ypixel + Bmp->BmpInfo->offset;
@@ -1397,7 +1397,7 @@ byte4 Destroy_Bmp(struct Bmp_s *Bmp)
 	delete [] Bmp->d1;
 	delete Bmp->BmpInfo;
 	delete Bmp;
-	
+
 	return TRUE;
 }
 
@@ -1436,8 +1436,8 @@ void *LoadBmp( char *fname )
 	height= Ref_4ByteL(str);	//TempD[25]<<24 | TempD[24]<<16 | TempD[23]<<8 | TempD[22];
 	plane = Ref_2ByteL(str);
 	color_bits= Ref_2ByteL(str);	//TempD[29]<< 8 | TempD[28]; //
-	coding= Ref_4ByteL(str); 
-	codingSize= Ref_4ByteL(str); 
+	coding= Ref_4ByteL(str);
+	codingSize= Ref_4ByteL(str);
 	Xreso = Ref_4ByteL(str);
 	Yreso = Ref_4ByteL(str);
 	tempD = Ref_4ByteL(str);
@@ -1455,7 +1455,7 @@ void *LoadBmp( char *fname )
 		printf("[LoadBmp] fname=%s offset=%d,AferGamma=%d bmp file structure error\n",fname, offset, str->cur_p);
 		return	(void *)FALES;
 	}
-		
+
 
 	if(color_bits == 1){
 		xwidth = ceil2(width, 8);
@@ -1494,7 +1494,7 @@ void *LoadBmp( char *fname )
 	}
 
 	StreamChainDestory(str);
-	
+
 	return	(void *)Image;
 }
 
@@ -1654,7 +1654,7 @@ void *LoadTif(char *fname)
 		if( (BitDipth[ccc]>8) && (NumBytePerPixel<2) )	NumBytePerPixel = 2;
 		else if(BitDipth[ccc]>16)						NumBytePerPixel = 4;
 	}
-	
+
 	xwidth1 = width1 * color;
 	if(BitDipth[0]==1){
 		uchar	*ImageD;
@@ -1717,7 +1717,7 @@ void *LoadTif(char *fname)
 	delete	[]	Offset1;
 	delete	[]	StripByteCount;
 	return	(void *)Image;
-	
+
 }
 
 
@@ -1744,7 +1744,7 @@ void *LoadRAW(char *fname, byte2 numCmpts, byte2 numBitDipth, byte4 width1, byte
 	fseek( fp, 0, SEEK_SET);
 	fread(&tempD[0], sizeof(uchar), filesize, fp);
 	fclose(fp);
-	
+
 	xwidth0 = numCmpts*width1;
 	if( (xwidth0*height1*numBitDipth) != filesize){
 		printf("[LoadRAW] width1=%d height1=%d numCmpts=%d numBitDipth=%d filesize=%d\n",width1,height1,numCmpts,numBitDipth,filesize);
@@ -2156,7 +2156,7 @@ uchar *MakeBmpStream( struct Image_s *Image )
 	bmpinfoDD[0x16] = height&0xff;	bmpinfoDD[0x17] = (height>>8)&0xff;	bmpinfoDD[0x18] = (height>>16)&0xff;	bmpinfoDD[0x19] = (height>>24)&0xff;	//height
 	bmpinfoDD[0x1a] = 1;			bmpinfoDD[0x1b] = 0;																								//plane
 	bmpinfoDD[0x1c] = Image->row1step*8;	bmpinfoDD[0x1d] = 0;																						//color
-	for(n=0x1e;n<0x36;n++)	bmpinfoDD[n]=0;	
+	for(n=0x1e;n<0x36;n++)	bmpinfoDD[n]=0;
 
 //	fh = _open(fname, (_O_WRONLY|_O_CREAT|_O_BINARY), _S_IWRITE );
 //	n=_write(fh, bmpinfoDD, sizeof(uchar)*filesize);
@@ -2217,9 +2217,9 @@ void SaveBmp777( char *fname, struct Image_s *Image )
 	putw(height, fp);			//22	Y
 	putc(plane&0xff, fp);		//26	plane
 	putc(0x00, fp);
-	putc(numCmpts&0xff, fp);	//28	
+	putc(numCmpts&0xff, fp);	//28
 	putc(0x00, fp);
-	putw(dumy, fp);				//30	compress	
+	putw(dumy, fp);				//30	compress
 	putw(dumy, fp);				//34	num size
 	putw(resoX, fp);			//38	resoX
 	putw(resoY, fp);			//42	resoY
@@ -2261,20 +2261,20 @@ void SaveBmp777( char *fname, struct Image_s *Image )
 		fclose(fp);
 	}
 	fclose(fp);
-	
+
 }
 
 void put_ifd_entry(FILE *fp, ubyte2 tag, byte2 type, byte4 count, ubyte4 offset)
-{	
+{
 	put2(tag,fp);
 	put2(type,fp);
 	put4(count,fp);
 	if (type==3 && count==1) {
 		put2((byte2)offset, fp);
-		put2(0, fp); 
+		put2(0, fp);
 	}
 	else
-		put4(offset, fp); 
+		put4(offset, fp);
 }
 
 void SaveTiff(uchar numCmpts, byte4 width, byte4 xwidth, byte4 height, char BitDipth, char *fname, struct Image_s *Image, uchar PixelFormatData)
@@ -2307,7 +2307,7 @@ void SaveTiff(uchar numCmpts, byte4 width, byte4 xwidth, byte4 height, char BitD
 	int nentry = 10;
 	if (numCmpts == 4) /* CMYK */
 		nentry += 1;
-	
+
 	bitsize = numCmpts>=3 ? 2*numCmpts : 0;
 	bitoffset = 0x18 + 2 + 12*nentry + 4;
 	dataoffset = bitoffset + bitsize;
@@ -2390,7 +2390,7 @@ void SaveTiff(uchar numCmpts, byte4 width, byte4 xwidth, byte4 height, char BitD
 		}
 	}
 	fclose(fh);
-	
+
 }
 
 void SaveRAW(byte4 xwidth, byte4 height, char BitDipth, char *fname, struct Image_s *Image)
@@ -2425,7 +2425,7 @@ void SaveRAW(byte4 xwidth, byte4 height, char BitDipth, char *fname, struct Imag
 		}
 	}
 	fclose(fh);
-	
+
 }
 
 
@@ -2832,7 +2832,7 @@ struct ImageChain_s *ImageChainCreate( struct ImageChain_s *Parent)
 struct ImagePlane_s *ImagePlaneCreate( byte4 numBitPlane )
 {
 	struct	ImagePlane_s *ImageP;
-	
+
 	ImageP = new struct ImagePlane_s;
 	ImageP->numBitPlane=numBitPlane;
 	ImageP->Image = new struct Image_s *[numBitPlane];
@@ -2842,7 +2842,7 @@ struct ImagePlane_s *ImagePlaneCreate( byte4 numBitPlane )
 byte4 ImagePlaneDestroy( struct ImagePlane_s *ImagePlane )
 {
 	byte4	kkk;
-	
+
 	for( kkk=0 ; kkk<ImagePlane->numBitPlane; kkk++){
 		delete	[] ImagePlane->Image[kkk]->Pdata;
 		delete	ImagePlane->Image[kkk];
@@ -3082,7 +3082,7 @@ byte4 MatMulti(char *fname1, char *fname2, char *fnameWr)
 	delete [] fpr2DATA;
 	printf("total=,%lf\n",total);
 	printf("complete!!!\n");
-		
+
 	return TRUE;
 }
 
@@ -3103,7 +3103,7 @@ void ArrangeBigOrder(byte4 *Table, byte4 *Order, byte4 numCode)
 				if(Order[kkk]==tempOrder[jjj]){
 					kkk=iii;
 					flag=0;
-				}	
+				}
 			}
 			if(flag){
 				if(maxV<Table[tempOrder[jjj]]){
@@ -3132,7 +3132,7 @@ void ArrangeLittleOrder(byte4 *Table, byte4 *Order, byte4 numCode)
 				if(Order[kkk]==tempOrder[jjj]){
 					kkk=iii;
 					flag=0;
-				}	
+				}
 			}
 			if(flag){
 				if(minV>Table[tempOrder[jjj]]){

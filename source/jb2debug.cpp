@@ -84,7 +84,7 @@ void Jb2_Sym_Debug_Print( struct Jb2_ImageChain_s *ImageChain, byte4 ID, byte4 S
 	char	fname[256];
 	byte4	Counter00, Counter10;
 
-	strcpy(fname, "ImageSym000Seg000");	
+	strcpy(fname, "ImageSym000Seg000");
 	Counter10   = ID/10;
 	Counter00   = ID%10;
 	fname[0x09] = 0x30+Counter10;

@@ -133,7 +133,7 @@ void Jbig2_ImageMarg(struct Image_s *S, struct Image_s *T, uchar CombOP, byte4 C
 	}
 	else{
 		if(S->row1step==3 && T->row1step==1){
-			//CombOP do not care. Replace only. 
+			//CombOP do not care. Replace only.
 			switch(RefCorner){
 			case Jb2_BottomLeft://BottomLeft
 				Ds_TS = &Ds_TS[(Cur_T-height+1)*S->col1step];
@@ -172,7 +172,7 @@ void Jbig2_ImageMarg(struct Image_s *S, struct Image_s *T, uchar CombOP, byte4 C
 			}
 		}
 		else if(S->row1step==3 && T->row1step==3){
-			//CombOP do not care. Replace only. 
+			//CombOP do not care. Replace only.
 			switch(RefCorner){
 			case Jb2_BottomLeft://BottomLeft
 				Ds_TS = &Ds_TS[(Cur_T-height+1)*S->col1step];
@@ -277,7 +277,7 @@ void B3_RunCodeCreate( byte4 *RunCode_V, byte4 *RunCode_L, byte4 *RunCode_O, byt
 	}
 }
 
-//RunCode[0]:RunCode00, RunCode[1]:RunCode01, ..... ,RunCode[34]:RunCode34 
+//RunCode[0]:RunCode00, RunCode[1]:RunCode01, ..... ,RunCode[34]:RunCode34
 byte4 *B3_Sort( byte4 *RunCode_L, byte4 numCode )
 {
 	byte4	i, k;
@@ -483,7 +483,7 @@ struct ImageChain_s *SegmentDecode( struct StreamChain_s *str, struct Jb2Huffman
 			PageAssociate =Ref_4Byte(str);
 		else
 			PageAssociate =(ubyte4)Ref_1Byte(str);
-		
+
 		//Segment Data Length
 		SegmentDataLength=Ref_4Byte(str);
 
@@ -640,7 +640,7 @@ struct ImageChain_s *SegmentDecode( struct StreamChain_s *str, struct Jb2Huffman
 					SymCount++;
 				}
 				else	ImageSym->ID=-1;
-			}			
+			}
 			PageFlag=1;
 			break;
 		case END_OF_STRIPE:
@@ -860,7 +860,7 @@ struct Jb2_ImageChain_s *SymbolDictionarySegmentDec( byte4 *SymCount, struct Jb2
 					for( k=0 ; k<numWidth ; k++)
 						TotalWidth+=Width[k];
 					xbyte = ceil2( TotalWidth, 8 );
-					tempD = new  uchar [TotalWidth*Height]; 
+					tempD = new  uchar [TotalWidth*Height];
 					for( j=0 ; j<Height ; j++ ){
 						for( i=0 ; i<TotalWidth ; i++ ){
 							iii=i%8;
@@ -880,7 +880,7 @@ struct Jb2_ImageChain_s *SymbolDictionarySegmentDec( byte4 *SymCount, struct Jb2
 						for( j=0 ; j<Height ; j++, D_TS+=ImageSym->Image->col1step ){
 							D_= D_TS;
 							sWidth =(byte4)Dout4(Width, (k-1), (signed)SdNumNewSyms );
-							eWidth =sWidth+Width[k]; 
+							eWidth =sWidth+Width[k];
 							for( i=0, iii=sWidth ; i<Width[k] ; i++, iii++)
 								D_[i]=tempD[j*TotalWidth+iii];
 						}
@@ -983,7 +983,7 @@ void TextRegionDec_Huff_Kernel( struct Image_s *Image, struct Jb2_ImageChain_s *
 				FirstS=0;
 			}
 			else{
-				//Second- 
+				//Second-
 				deltaS = JBIG2_HuffDec(str, &Huff[Ds_Huff] );
 				if(deltaS==OOB)
 					break;
@@ -1262,14 +1262,14 @@ byte4	TextRegionSegmentDec( struct ImageChain_s *ImagePage, /*struct ImageChain_
 
 #if JBIG2_DEBUG05
 	char	fname[256];
-//	strcpy(fname, "ImageTxt_Dec000");	
+//	strcpy(fname, "ImageTxt_Dec000");
 //	fname[14]=0x30+(TxtCounter%10);
 //	fname[13]=0x30+((TxtCounter/10) %10);
 //	fname[12]=0x30+((TxtCounter/100) %10);
 //	strcat(fname, ".bmp");
 //	Jb2_Debug_Print( fname, ImageTxt, TxtCounter, TextRegion->ColourExtFlag );
 
-	strcpy(fname, "ImageResiDec000");	
+	strcpy(fname, "ImageResiDec000");
 	fname[14]=0x30+(TxtCounter%10);
 	fname[13]=0x30+((TxtCounter/10) %10);
 	fname[12]=0x30+((TxtCounter/100) %10);
@@ -1335,11 +1335,11 @@ struct ImageChain_s *HalftoneRegionSegmentDec( struct ImageChain_s *ImagePage, s
 	}
 	numPattern = j-1;
 #if JBIG2_DEBUG00
-	printf("[HalftoneRegionSegmentDec] 2nd numPattern=%d \n", numPattern); 
+	printf("[HalftoneRegionSegmentDec] 2nd numPattern=%d \n", numPattern);
 #endif
 	tempDD = ImagePlaneCreate(numPattern);
 #if JBIG2_DEBUG00
-	printf("[HalftoneRegionSegmentDec] ImagePlaneCreate complette \n"); 
+	printf("[HalftoneRegionSegmentDec] ImagePlaneCreate complette \n");
 #endif
 	numGray = HalfRegion->HGW*HalfRegion->HGH;
 	Gray = new byte4 [ numGray ];
@@ -1377,7 +1377,7 @@ struct ImageChain_s *HalftoneRegionSegmentDec( struct ImageChain_s *ImagePage, s
 	}
 	ImageHaf = ImageChainCreate(ImageHaf);
 	ImageHaf->Image=NULL;
-	ImageHaf->Image = ImageCreate( ImageHaf->Image, HalfRegion->RegionSegmentBitmapWidth, HalfRegion->RegionSegmentBitmapHeight, 0, HalfRegion->RegionSegmentBitmapWidth, 0, HalfRegion->RegionSegmentBitmapHeight, CHAR); 
+	ImageHaf->Image = ImageCreate( ImageHaf->Image, HalfRegion->RegionSegmentBitmapWidth, HalfRegion->RegionSegmentBitmapHeight, 0, HalfRegion->RegionSegmentBitmapWidth, 0, HalfRegion->RegionSegmentBitmapHeight, CHAR);
 #if JBIG2_DEBUG00
 	printf("[HalftoneRegionSegmentDec] ImageHaf->Image Create complette \n");
 #endif
@@ -1395,7 +1395,7 @@ struct ImageChain_s *HalftoneRegionSegmentDec( struct ImageChain_s *ImagePage, s
 	return	ImageHaf;
 }
 
-//7.4.4 
+//7.4.4
 struct ImageChain_s *PatternDictionarySegmentDec( struct ImageChain_s *ImagePat, struct StreamChain_s *str, struct PatternDictionarySegment_s *PatternDic, struct Jb2HuffmanTable_s *Huff, struct mqcodec_s *codec )
 {
 	struct	Image_s *Image;
@@ -1621,7 +1621,7 @@ struct ImageChain_s *PageInformationSegmentDec( struct ImageChain_s *ImagePage, 
 	PageInfo->PageBitmapHeight = Ref_4Byte(str);
 	PageInfo->PageXResolution = Ref_4Byte(str);
 	PageInfo->PageYResolution = Ref_4Byte(str);
-	
+
 	PageSegmentFlags = Ref_1Byte(str);
 	PageInfo->PageEventuallyLossless            = PageSegmentFlags&1;
 	PageInfo->PageMightContainRefinements       = (PageSegmentFlags&2)>>1;
@@ -1653,7 +1653,7 @@ void ColourPaletteSegmentDec( struct ColourPaletteSegment_s *ColourPalette, stru
 	ubyte2	PageStripingInformation=0;
 	uchar	ColourPaletteFlags;
 
-	
+
 	ColourPaletteFlags = Ref_1Byte(str);
 	ColourPalette->FlagfieldContinuesToNextByte = ColourPaletteFlags&1;
 	ColourPalette->ColourSpace                  = (ColourPaletteFlags&0x1e)>>1;

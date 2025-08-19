@@ -259,7 +259,7 @@ float getdistortion(struct Image_s *Image1, /*char metric1,*/ struct Image_s *Im
 {
 	float	d;
 	char	depth;
-	
+
 	if((!strcmp(metric,"PSNR")) || (!strcmp(metric,"psnr")) ){
 		if(Image1->type==CHAR)			depth=8;
 		else if(Image1->type==BYTE2)	depth=16;
@@ -533,7 +533,7 @@ void	*LoadRAW_HDphoto(char *fname, byte2 numCmpts, byte2 numBitDipth, byte4 widt
 
 
 	fp = fopen( fname, "rb");
-	
+
 	xwidth0 = numCmpts*width1;
 
 	if(xwidth0%4)	xwidth = (xwidth0/4+1)*4;
