@@ -246,9 +246,9 @@ struct Jbig2Parameter_s *Jb2ParamInit( char *fname_ini, struct ImageChain_s *Ima
 									Jb2Param->SymbolDic->RefAggnInst = 0;
 									fscanf(fp,"%d",&data);
 									fscanf(fp,"%s\n", fname);
-									if( (rImage = (struct Image_s *)LoadBmp(fname))== (struct Image_s*)FALES ){
+									if( (rImage = (struct Image_s *)LoadBmp(fname))== (struct Image_s*)FALSE ){
 										printf("[Jb2ParamInit] Symbol Data Load Error\n");
-										return	(struct	Jbig2Parameter_s *)FALES;
+										return	(struct	Jbig2Parameter_s *)FALSE;
 									}
 									ImageSym = Jb2_ImageChainCreate(ImageSym);
 									ImageSym->Image = (struct Image_s *)ImageBit1ToChar(rImage);

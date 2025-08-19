@@ -171,7 +171,7 @@ int main( int argc, char **argv )
 		fread(&str->buf[0], sizeof(char), buf_length, fp);
 		fclose(fp);
 
-		if( (Jb2Param = Jb2ParamInit( fname_ini, NULL, DEC )) == (struct	Jbig2Parameter_s *)FALES){
+		if( (Jb2Param = Jb2ParamInit( fname_ini, NULL, DEC )) == (struct	Jbig2Parameter_s *)FALSE){
 			printf("[main] Jb2ParamInit Error \n");
 			return	EXIT_FAILURE;
 		}
@@ -237,7 +237,7 @@ int main( int argc, char **argv )
 		Jb2Param = Jb2ParamInit( fname_ini, ImagePage, ENC );
 		str = JBIG2_EncMain( str, Jb2Param, ImagePage );
 		strcat(fname2,".jb2");
-		if(FALES==StreamToFile(fname2, str)){
+		if(FALSE==StreamToFile(fname2, str)){
 			printf("[main] StreamtoFile Error\n");
 			return	EXIT_FAILURE;
 		}

@@ -703,7 +703,7 @@ byte4 StreamToFile(char *fname, struct StreamChain_s *str)
 
 	if( NULL == (fp=fopen(fname,"wb")) ){
 		printf("[StreamToFile] %s file open error\n",fname);
-		return	FALES;
+		return	FALSE;
 	}
 	while(str->parent!=NULL){
 		str=str->parent;
@@ -1453,7 +1453,7 @@ void *LoadBmp( char *fname )
 	}
 	if(offset!=str->cur_p){
 		printf("[LoadBmp] fname=%s offset=%d,AferGamma=%d bmp file structure error\n",fname, offset, str->cur_p);
-		return	(void *)FALES;
+		return	(void *)FALSE;
 	}
 
 
@@ -2715,7 +2715,7 @@ byte4 floorlog2(ubyte4 x)
 byte4 ceil2log2(ubyte4 x)
 {
 	byte4 y;
-	if(x<0)	return FALES;
+	if(x<0)	return FALSE;
 	y=0;
 	while (x > 1) {
 		x >>= 1;
@@ -3040,7 +3040,7 @@ byte4 MatMulti(char *fname1, char *fname2, char *fnameWr)
 	if(width1==height2){
 	}
 	else{
-		return FALES;
+		return FALSE;
 	}
 	fclose(fpr2);
 

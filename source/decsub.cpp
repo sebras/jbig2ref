@@ -413,7 +413,7 @@ byte4	CheckFill_EOL(struct T4T6Codec_s *codec, struct StreamChain_s *str, struct
 			return	EOL;
 		}
 		else
-			return	FALES;
+			return	FALSE;
 	}
 	else{
 		while(1) {
@@ -430,7 +430,7 @@ byte4	CheckFill_EOL(struct T4T6Codec_s *codec, struct StreamChain_s *str, struct
 			return	EOL;
 		}
 		else
-			return	FALES;
+			return	FALSE;
 
 	}
 }
@@ -531,7 +531,7 @@ byte4 Ref_nBits_LSBFirst(struct StreamChain_s *str, uchar bits)
 		}
 		return n;
 	}
-	return FALES;
+	return FALSE;
 }
 
 byte4 Dec_Huff_LSBFirst( byte4 *V, byte4 *C, byte4 *L, struct StreamChain_s *str )
