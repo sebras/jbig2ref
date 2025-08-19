@@ -248,7 +248,7 @@ byte4 main(int argc, char **argv)
 		fprintf(fp,"%s,%lf,%d\n",fname3, d, len);
 		fclose(fp);
 	}
-	return	EXIT_SUCCESS;
+	return	d == 0 ? EXIT_SUCCESS : EXIT_FAILURE;
 }
 
 /******************************************************************************\
