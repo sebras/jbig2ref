@@ -73,6 +73,7 @@ int main( int argc, char **argv )
 	struct	Image_s *rImage;
 	struct	ImageChain_s *rImagePage, *ImagePage, *ImageTxt, *ImagePat, *ImageHaf, *ImageGen;
 	struct	Jb2_ImageChain_s *ImageSym;
+	int	addPageNumber;
 
 	fname_ini = NULL;
 	if(argc<9){
@@ -195,14 +196,17 @@ int main( int argc, char **argv )
 		}
 		if( !(strcmp(fileForm2,"bmp")) ){
 			rImagePage = ImageChainParentSearch(rImagePage);
+			addPageNumber = rImagePage && rImagePage->child;
 			while(rImagePage!=NULL){
-				Counter10   = PageCounter/10;
-				Counter00   = PageCounter%10;
-				strcpy(fname3, "00");
-				fname3[0] = 0x30+Counter10;
-				fname3[1] = 0x30+Counter00;
 				strcpy(fname2, fname4);
-				strcat(fname2, fname3);
+				if (addPageNumber){
+					Counter10   = PageCounter/10;
+					Counter00   = PageCounter%10;
+					strcpy(fname3, "00");
+					fname3[0] = 0x30+Counter10;
+					fname3[1] = 0x30+Counter00;
+					strcat(fname2, fname3);
+				}
 				strcat(fname2,".bmp");
 				SaveBmp777( fname2, rImagePage->Image);
 				rImagePage = rImagePage->child;
@@ -211,14 +215,17 @@ int main( int argc, char **argv )
 		}
 		else if( !(strcmp(fileForm2,"tif")) ){
 			rImagePage = ImageChainParentSearch(rImagePage);
+			addPageNumber = rImagePage && rImagePage->child;
 			while(rImagePage!=NULL){
-				Counter10   = PageCounter/10;
-				Counter00   = PageCounter%10;
-				strcpy(fname3, "00");
-				fname3[0] = 0x30+Counter10;
-				fname3[1] = 0x30+Counter00;
 				strcpy(fname2, fname4);
-				strcat(fname2, fname3);
+				if (addPageNumber){
+					Counter10   = PageCounter/10;
+					Counter00   = PageCounter%10;
+					strcpy(fname3, "00");
+					fname3[0] = 0x30+Counter10;
+					fname3[1] = 0x30+Counter00;
+					strcat(fname2, fname3);
+				}
 				strcat(fname2,".tif");
 				SaveTiff(1, (rImagePage->Image->tbx1-rImagePage->Image->tbx0), (rImagePage->Image->tbx1-rImagePage->Image->tbx0), (rImagePage->Image->tby1-rImagePage->Image->tby0), 1, fname2, rImagePage->Image, 0);
 				rImagePage = rImagePage->child;
