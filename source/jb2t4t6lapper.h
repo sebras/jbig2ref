@@ -53,7 +53,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 #ifndef		Jb2_T4T6LAPPER_H
 #define		Jb2_T4T6LAPPER_H
-#include	"Jb2_T4T6Lapper.h"
+#include	"jb2t4t6lapper.h"
 
 static	int OOB = 0x80000000;//(signed)-2147483648;
 #define		MinusLIMIT	0x80000001	//-2147483647

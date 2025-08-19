@@ -53,7 +53,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 #ifndef IMAGECOMP_H
 #define IMAGECOMP_H
 
-#include "ImageUtil.h"
+#include "imageutil.h"
 
 float getdistortion(struct Image_s *Image1, /*char metric1,*/ struct Image_s *Image2, /*char metric2,*/ byte2 numCmpts, char *metric, byte4 *addr, byte4 *diff);
 byte4 pae(struct Image_s *Image1, /*char metric1,*/ struct Image_s *Image2, /*char metric2,*/ byte2 numCmpts, byte4 *addr, byte4 *diff);

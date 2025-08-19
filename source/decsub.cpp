@@ -54,8 +54,8 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 #include	<stdio.h>
 #include	<stdlib.h>
 #include	<string.h>
-#include	"T4T6codec.h"
-#include	"ImageUtil.h"
+#include	"t4t6codec.h"
+#include	"imageutil.h"
 
 
 

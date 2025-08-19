@@ -25,83 +25,83 @@ clean:
 	@rm -f AggImage002.bmp
 	@rm -f AggImage003.bmp
 	@rm -f AggImage004.bmp
-	@rm -f F01_200_TT10.jb2
-	@rm -f F01_200_TT10_TT00.bmp
-	@rm -f F01_200_TT9.jb2
-	@rm -f F01_200_TT9_TT00.bmp
+	@rm -f f01_200_tt10.jb2
+	@rm -f f01_200_tt10_tt00.bmp
+	@rm -f f01_200_tt9.jb2
+	@rm -f f01_200_tt9_tt00.bmp
 	@rm -f ImageResiDec000.bmp
 	@rm -f ImageResiDec001.bmp
 	@rm -f ImageResiDec002.bmp
 	@rm -f ImageResiEnc000.bmp
-	@rm -f codeStreamTest1_TT1_TT00.bmp
-	@rm -f codeStreamTest1_TT1_TT01.bmp
-	@rm -f codeStreamTest1_TT1_TT02.bmp
-	@rm -f codeStreamTest1_TT2.jb2
-	@rm -f codeStreamTest1_TT2_TT00.bmp
-	@rm -f codeStreamTest1_TT3.jb2
-	@rm -f codeStreamTest1_TT3_TT00.bmp
-	@rm -f codeStreamTest1_TT4.jb2
-	@rm -f codeStreamTest1_TT4_TT00.bmp
-	@rm -f codeStreamTest1_TT5.jb2
-	@rm -f codeStreamTest1_TT5_TT00.bmp
-	@rm -f codeStreamTest1_TT7.jb2
-	@rm -f codeStreamTest1_TT7_TT00.bmp
-	@rm -f codeStreamTest2_TT6.jb2
-	@rm -f codeStreamTest2_TT6_TT00.bmp
-	@rm -f codeStreamTest3_TT8.jb2
-	@rm -f codeStreamTest3_TT8_TT00.bmp
+	@rm -f codestreamtest1_tt1_tt00.bmp
+	@rm -f codestreamtest1_tt1_tt01.bmp
+	@rm -f codestreamtest1_tt1_tt02.bmp
+	@rm -f codestreamtest1_tt2.jb2
+	@rm -f codestreamtest1_tt2_tt00.bmp
+	@rm -f codestreamtest1_tt3.jb2
+	@rm -f codestreamtest1_tt3_tt00.bmp
+	@rm -f codestreamtest1_tt4.jb2
+	@rm -f codestreamtest1_tt4_tt00.bmp
+	@rm -f codestreamtest1_tt5.jb2
+	@rm -f codestreamtest1_tt5_tt00.bmp
+	@rm -f codestreamtest1_tt7.jb2
+	@rm -f codestreamtest1_tt7_tt00.bmp
+	@rm -f codestreamtest2_tt6.jb2
+	@rm -f codestreamtest2_tt6_tt00.bmp
+	@rm -f codestreamtest3_tt8.jb2
+	@rm -f codestreamtest3_tt8_tt00.bmp
 
 test: $(APPCMD) $(CMPCMD)
 	@echo "T1: no parameter file test"
-	$(APPCMD) -i codeStreamTest1_TT1 -f jb2 -o codeStreamTest1_TT1_TT -F bmp
-	$(CMPCMD) -t codeStreamTest1 -f bmp -T codeStreamTest1_TT1_TT00 -F bmp -m mse
-	$(CMPCMD) -t codeStreamTest1 -f bmp -T codeStreamTest1_TT1_TT01 -F bmp -m mse
-	$(CMPCMD) -t codeStreamTest2 -f bmp -T codeStreamTest1_TT1_TT02 -F bmp -m mse
+	$(APPCMD) -i codestreamtest1_tt1 -f jb2 -o codestreamtest1_tt1_tt -F bmp
+	$(CMPCMD) -t codestreamtest1 -f bmp -T codestreamtest1_tt1_tt00 -F bmp -m mse
+	$(CMPCMD) -t codestreamtest1 -f bmp -T codestreamtest1_tt1_tt01 -F bmp -m mse
+	$(CMPCMD) -t codestreamtest2 -f bmp -T codestreamtest1_tt1_tt02 -F bmp -m mse
 
 	@echo "T2: parameter-2 file test"
-	$(APPCMD) -i codeStreamTest1 -f bmp -o codeStreamTest1_TT2 -F jb2 -ini jbig2_Param2.ini
-	$(APPCMD) -i codeStreamTest1_TT2 -f jb2 -o codeStreamTest1_TT2_TT -F bmp
-	$(CMPCMD) -t codeStreamTest1 -f bmp -T codeStreamTest1_TT2_TT00 -F bmp -m mse
+	$(APPCMD) -i codestreamtest1 -f bmp -o codestreamtest1_tt2 -F jb2 -ini jbig2_Param2.ini
+	$(APPCMD) -i codestreamtest1_tt2 -f jb2 -o codestreamtest1_tt2_tt -F bmp
+	$(CMPCMD) -t codestreamtest1 -f bmp -T codestreamtest1_tt2_tt00 -F bmp -m mse
 
 	@echo "T3: parameter-3 file test"
-	$(APPCMD) -i codeStreamTest1 -f bmp -o codeStreamTest1_TT3 -F jb2 -ini jbig2_Param3.ini
-	$(APPCMD) -i codeStreamTest1_TT3 -f jb2 -o codeStreamTest1_TT3_TT -F bmp
-	$(CMPCMD) -t codeStreamTest1 -f bmp -T codeStreamTest1_TT3_TT00 -F bmp -m mse
+	$(APPCMD) -i codestreamtest1 -f bmp -o codestreamtest1_tt3 -F jb2 -ini jbig2_Param3.ini
+	$(APPCMD) -i codestreamtest1_tt3 -f jb2 -o codestreamtest1_tt3_tt -F bmp
+	$(CMPCMD) -t codestreamtest1 -f bmp -T codestreamtest1_tt3_tt00 -F bmp -m mse
 
 	@echo "T4: parameter of Generic Region Template=1 test"
-	$(APPCMD) -i codeStreamTest1 -f bmp -o codeStreamTest1_TT4 -F jb2 -ini jbig2_Param4.ini
-	$(APPCMD) -i codeStreamTest1_TT4 -f jb2 -o codeStreamTest1_TT4_TT -F bmp
-	$(CMPCMD) -t codeStreamTest1 -f bmp -T codeStreamTest1_TT4_TT00 -F bmp -m mse
+	$(APPCMD) -i codestreamtest1 -f bmp -o codestreamtest1_tt4 -F jb2 -ini jbig2_Param4.ini
+	$(APPCMD) -i codestreamtest1_tt4 -f jb2 -o codestreamtest1_tt4_tt -F bmp
+	$(CMPCMD) -t codestreamtest1 -f bmp -T codestreamtest1_tt4_tt00 -F bmp -m mse
 
 	@echo "T5: parameter of SymbolDictionary Refinement symbol definite test"
-	$(APPCMD) -i codeStreamTest1 -f bmp -o codeStreamTest1_TT5 -F jb2 -ini jbig2_Param5.ini
-	$(APPCMD) -i codeStreamTest1_TT5 -f jb2 -o codeStreamTest1_TT5_TT -F bmp
-	$(CMPCMD) -t codeStreamTest1 -f bmp -T codeStreamTest1_TT5_TT00 -F bmp -m mse
+	$(APPCMD) -i codestreamtest1 -f bmp -o codestreamtest1_tt5 -F jb2 -ini jbig2_Param5.ini
+	$(APPCMD) -i codestreamtest1_tt5 -f jb2 -o codestreamtest1_tt5_tt -F bmp
+	$(CMPCMD) -t codestreamtest1 -f bmp -T codestreamtest1_tt5_tt00 -F bmp -m mse
 
 	@echo "T6: parameter of TextRegionSegment Symbol Refinement set test "
-	$(APPCMD) -i codeStreamTest2 -f bmp -o codeStreamTest2_TT6 -F jb2 -ini jbig2_Param6.ini
-	$(APPCMD) -i codeStreamTest2_TT6 -f jb2 -o codeStreamTest2_TT6_TT -F bmp
-	$(CMPCMD) -t codeStreamTest2 -f bmp -T codeStreamTest2_TT6_TT00 -F bmp -m mse
+	$(APPCMD) -i codestreamtest2 -f bmp -o codestreamtest2_tt6 -F jb2 -ini jbig2_Param6.ini
+	$(APPCMD) -i codestreamtest2_tt6 -f jb2 -o codestreamtest2_tt6_tt -F bmp
+	$(CMPCMD) -t codestreamtest2 -f bmp -T codestreamtest2_tt6_tt00 -F bmp -m mse
 
 	@echo "T7: parameter of AMD2 test"
-	$(APPCMD) -i codeStreamTest1 -f bmp -o codeStreamTest1_TT7 -F jb2 -ini jbig2_Param7.ini
-	$(APPCMD) -i codeStreamTest1_TT7 -f jb2 -o codeStreamTest1_TT7_TT -F bmp
-	$(CMPCMD) -t codeStreamTest1 -f bmp -T codeStreamTest1_TT7_TT00 -F bmp -m mse
+	$(APPCMD) -i codestreamtest1 -f bmp -o codestreamtest1_tt7 -F jb2 -ini jbig2_Param7.ini
+	$(APPCMD) -i codestreamtest1_tt7 -f jb2 -o codestreamtest1_tt7_tt -F bmp
+	$(CMPCMD) -t codestreamtest1 -f bmp -T codestreamtest1_tt7_tt00 -F bmp -m mse
 
 	@echo "T8: parameter of AMD3 test"
-	$(APPCMD) -i codeStreamTest3 -f bmp -o codeStreamTest3_TT8 -F jb2 -ini jbig2_Param8.ini
-	$(APPCMD) -i codeStreamTest3_TT8 -f jb2 -o codeStreamTest3_TT8_TT -F bmp
-	$(CMPCMD) -t codeStreamTest3 -f bmp -T codeStreamTest3_TT8_TT00 -F bmp -m mse
+	$(APPCMD) -i codestreamtest3 -f bmp -o codestreamtest3_tt8 -F jb2 -ini jbig2_Param8.ini
+	$(APPCMD) -i codestreamtest3_tt8 -f jb2 -o codestreamtest3_tt8_tt -F bmp
+	$(CMPCMD) -t codestreamtest3 -f bmp -T codestreamtest3_tt8_tt00 -F bmp -m mse
 
 	@echo "T9: parameter-9 file test"
-	$(APPCMD) -i F01_200 -f bmp -o F01_200_TT9 -F jb2 -ini jbig2_Param9.ini
-	$(APPCMD) -i F01_200_TT9 -f jb2 -o F01_200_TT9_TT -F bmp
-	$(CMPCMD) -t F01_200 -f bmp -T F01_200_TT9_TT00 -F bmp -m mse
+	$(APPCMD) -i f01_200 -f bmp -o f01_200_tt9 -F jb2 -ini jbig2_Param9.ini
+	$(APPCMD) -i f01_200_tt9 -f jb2 -o f01_200_tt9_tt -F bmp
+	$(CMPCMD) -t f01_200 -f bmp -T f01_200_tt9_tt00 -F bmp -m mse
 
-	@echo "T10: test with F01_200 image test"
-	$(APPCMD) -i F01_200 -f bmp -o F01_200_TT10 -F jb2
-	$(APPCMD) -i F01_200_TT10 -f jb2 -o F01_200_TT10_TT -F bmp
-	$(CMPCMD) -t F01_200 -f bmp -T F01_200_TT10_TT00 -F bmp -m mse
+	@echo "T10: test with f01_200 image test"
+	$(APPCMD) -i f01_200 -f bmp -o f01_200_tt10 -F jb2
+	$(APPCMD) -i f01_200_tt10 -f jb2 -o f01_200_tt10_tt -F bmp
+	$(CMPCMD) -t f01_200 -f bmp -T f01_200_tt10_tt00 -F bmp -m mse
 #
 $(APPCMD):
 	(cd $(OBJDIR); make $(APP))

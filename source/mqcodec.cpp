@@ -55,8 +55,8 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 //#include	<math.h>
 #include	<string.h>
 //#include	<malloc.h>
-#include	"ImageUtil.h"
-#include	"MQ_codec.h"
+#include	"imageutil.h"
+#include	"mqcodec.h"
 
 void InitMQ_Codec( struct mqcodec_s *codec, struct StreamChain_s *str, byte4 numCX, char enc_dec, byte4 Eaddr, uchar KindOfCode )
 {

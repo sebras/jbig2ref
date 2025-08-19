@@ -53,27 +53,51 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 
 
-#ifndef MQ_LAPPER_H
-#define MQ_LAPPER_H
+#include	<stdio.h>
+#include	<stdlib.h>
+#include	<string.h>
+#include	"jb2common.h"
+#include	"imageutil.h"
+#include	"jb2debug.h"
 
-#include	"MQ_codec.h"
 
-void	InitMQ_Codec2( struct mqcodec_s *codec );
 
-struct	StreamChain_s *MQ_EncInteger( byte4 V, struct StreamChain_s *str, struct mqcodec_s *codec, byte4 bCX );
-byte4	MQ_DecInteger( struct StreamChain_s *str, struct mqcodec_s *codec, byte4 bCX, byte4 Code_Length, uchar *Flag );
+void Jb2_Debug_Print( char *fname, struct ImageChain_s *ImageChain, byte4 NumChain, uchar ColorExtFlag)
+{
+	struct	Image_s *rImage;
+	if(NumChain>=0){
+		ImageChain = ImageChainSearch( ImageChain, NumChain );
+		if(!ColorExtFlag){
+			rImage = (struct Image_s *)ImageCharToBit1(ImageChain->Image);
+			SaveBmp777(fname, rImage);
+			delete	[]	rImage->Pdata;
+			delete	rImage;
+		}
+		else
+			SaveBmp777(fname, ImageChain->Image);
+	}
+}
 
-struct	StreamChain_s *MQ_EncIntegerIAID( byte4 Val, struct StreamChain_s *str, struct mqcodec_s *codec, byte4 SymbolCodeLength, byte4 bCX );
-byte4	MQ_DecIntegerIAID( struct StreamChain_s *str, struct mqcodec_s *codec, byte4 Code_Length, byte4 SymbolCodeLength, byte4 bCX );
+void Jb2_Sym_Debug_Print( struct Jb2_ImageChain_s *ImageChain, byte4 ID, byte4 SegNo )
+{
+	struct	Image_s *rImage;
+	char	fname[256];
+	byte4	Counter00, Counter10;
 
-struct	StreamChain_s *MQ_EncImage( struct Image_s *Image, struct StreamChain_s *str, struct mqcodec_s *codec, char TpGDon, char Template, char ExtTemplate, char ATX1, char ATY1, char ATX2, char ATY2, char ATX3, char ATY3, char ATX4, char ATY4, char ATX5, char ATY5, char ATX6, char ATY6, char ATX7, char ATY7, char ATX8, char ATY8, char ATX9, char ATY9, char ATX10, char ATY10, char ATX11, char ATY11, char ATX12, char ATY12, char DebugF );
-struct Image_s *MQ_DecImage( byte4 width, byte4 height, struct mqcodec_s *codec, struct StreamChain_s *str, byte4 Code_Length, char TpGDon, char Template, char ExtTemplate, char ATX1, char ATY1, char ATX2, char ATY2, char ATX3, char ATY3, char ATX4, char ATY4, char ATX5, char ATY5, char ATX6, char ATY6, char ATX7, char ATY7, char ATX8, char ATY8, char ATX9, char ATY9, char ATX10, char ATY10, char ATX11, char ATY11, char ATX12, char ATY12);
-
-struct StreamChain_s *MQ_RefinementEncImage( struct Image_s *RefImage, struct Image_s *ImageC, byte4 RefDx, byte4 RefDy, struct mqcodec_s *codec, struct StreamChain_s *str, char TpGDon, char rTemplate, char rATX1, char rATY1, char rATX2, char rATY2);
-struct	Image_s *MQ_RefinementDecImage( struct Image_s *RefImage, byte4 width, byte4 height, byte4 RefDx, byte4 RefDy, struct mqcodec_s *codec, struct StreamChain_s *str, byte4 Code_Length, char TpGDon, char rTemplate, char ATX1, char ATY1, char rATX2, char rATY2);
-
-byte4	CX_Encode( byte4 j, byte4 i, byte4 width,  struct Image_s *Image, uchar *D2_, uchar *D1_, uchar *D0_, uchar ExtTemplate, char ATX1, char ATX2, char ATX3, char ATX4, char ATX5, char ATX6, char ATX7, char ATX8, char ATX9, char ATX10, char ATX11, char ATX12, uchar *A1_, uchar *A2_, uchar *A3_, uchar *A4_, uchar *A5_, uchar *A6_, uchar *A7_, uchar *A8_, uchar *A9_, uchar *A10_, uchar *A11_, uchar *A12_);
-byte4	CX_RefEncode( byte4 i, byte4 ref_i, byte4 width, byte4 ref_width, uchar *rD2_, uchar *rD1_, uchar *rD0_, uchar *D1_, uchar *D0_, uchar rTemplate, uchar *A1_, uchar *rA2_, char ATX1, char ATX2 );
-
-#endif
+	strcpy(fname, "ImageSym000Seg000");	
+	Counter10   = ID/10;
+	Counter00   = ID%10;
+	fname[0x09] = 0x30+Counter10;
+	fname[0x0a] = 0x30+Counter00;
+	Counter10   = SegNo/10;
+	Counter00   = SegNo%10;
+	fname[0x0f]=0x30+Counter10;
+	fname[0x10]=0x30+Counter00;
+	strcat(fname, ".bmp");
+	ImageChain = Jb2_ImageChainSearch( ImageChain, ID );
+	rImage = (struct Image_s *)ImageCharToBit1(ImageChain->Image);
+	SaveBmp777(fname, rImage);
+	delete	[]	rImage->Pdata;
+	delete	rImage;
+}
 

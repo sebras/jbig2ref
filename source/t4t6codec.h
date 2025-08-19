@@ -55,7 +55,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 #ifndef T4T6codec_h
 #define T4T6codec_h
 
-#include	"ImageUtil.h"
+#include	"imageutil.h"
 
 #define	T4T6_DEBUG01	0
 

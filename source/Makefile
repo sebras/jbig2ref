@@ -25,11 +25,11 @@ APP = jbig2
 JZ1 = jb2z1
 CMP = imgcomp
 
-JB2SRC = codsub.cpp decsub.cpp JBIG2Common.cpp Jb2_Debug.cpp Jb2_MQLapper.cpp Jb2_T4T6Lapper.cpp Jbig2DEC.cpp Jbig2ENC.cpp MQ_codec.cpp T45_codec.cpp
-#IMGSRC = ImageUtil.cpp getfilesize.cpp //comment out by Shigetaka Ogawa
-IMGSRC = ImageUtil.cpp
-APPSRC = JBIG2_Main.cpp
-JZ1SRC = Jbig2_Z1main.cpp
+JB2SRC = codsub.cpp decsub.cpp jbig2common.cpp jb2debug.cpp jb2mqlapper.cpp jb2t4t6lapper.cpp jbig2dec.cpp jbig2enc.cpp mqcodec.cpp t45codec.cpp
+#IMGSRC = imageutil.cpp getfilesize.cpp //comment out by Shigetaka Ogawa
+IMGSRC = imageutil.cpp
+APPSRC = jbig2main.cpp
+JZ1SRC = jbig2z1main.cpp
 CMPSRC = imgcomp.cpp
 
 O_JB2 = $(JB2SRC:.cpp=.o)
@@ -65,18 +65,18 @@ $(CMP):	$(CMPSRC) $(IMGSRC)
 #
 # DO NOT DELETE
 
-codsub.o:         asmasm.h T4T6codec.h ImageUtil.h
-decsub.o:         asmasm.h T4T6codec.h ImageUtil.h
-ImageUtil.o:      ImageUtil.h asmasm.h getfilesize.h
-JBIG2Common.o:    ImageUtil.h asmasm.h Jb2Common.h T4T6codec.h Jb2_MQLapper.h MQ_codec.h Jb2_T4T6Lapper.h Jb2_Debug.h
-JBIG2_Main.o:     Jb2Common.h ImageUtil.h asmasm.h Jb2_Debug.h getfilesize.h
-Jb2_Debug.o:      Jb2Common.h ImageUtil.h asmasm.h Jb2_Debug.h
-Jb2_MQLapper.o:   asmasm.h Jb2Common.h Jb2_MQLapper.h MQ_codec.h Jb2_Debug.h Jb2_T4T6Lapper.h
-Jb2_T4T6Lapper.o: ImageUtil.h asmasm.h Jb2_T4T6Lapper.h
-Jbig2DEC.o:       ImageUtil.h asmasm.h Jb2Common.h T4T6codec.h Jb2_MQLapper.h MQ_codec.h Jb2_T4T6Lapper.h T45_codec.h Jb2_Debug.h
-Jbig2ENC.o:       ImageUtil.h asmasm.h Jb2Common.h T4T6codec.h Jb2_MQLapper.h MQ_codec.h Jb2_T4T6Lapper.h T45_codec.h Jb2_Debug.h
-Jbig2_Z1main.o:   ImageUtil.h asmasm.h Jb2Common.h Jb2_T4T6Lapper.h Jb2_MQLapper.h MQ_codec.h
-MQ_codec.o:       ImageUtil.h asmasm.h MQ_codec.h Jb2_Debug.h
-T45_codec.o:      ImageUtil.h asmasm.h Jb2_Debug.h T45_codec.h
+codsub.o:         asmasm.h t4t6codec.h imageutil.h
+decsub.o:         asmasm.h t4t6codec.h imageutil.h
+imageutil.o:      imageutil.h asmasm.h getfilesize.h
+jbig2common.o:    imageutil.h asmasm.h jb2common.h t4t6codec.h jb2mqlapper.h mqcodec.h jb2t4t6lapper.h jb2debug.h
+jbig2main.o:      jb2common.h imageutil.h asmasm.h jb2debug.h getfilesize.h
+jb2debug.o:       jb2common.h imageutil.h asmasm.h jb2debug.h
+jb2mqlapper.o:    asmasm.h jb2common.h jb2mqlapper.h mqcodec.h jb2debug.h jb2t4t6lapper.h
+jb2t4t6lapper.o:  imageutil.h asmasm.h jb2t4t6lapper.h
+jbig2dec.o:       imageutil.h asmasm.h jb2common.h t4t6codec.h jb2mqlapper.h mqcodec.h jb2t4t6lapper.h t45codec.h jb2debug.h
+jbig2enc.o:       imageutil.h asmasm.h jb2common.h t4t6codec.h jb2mqlapper.h mqcodec.h jb2t4t6lapper.h t45codec.h jb2debug.h
+jbig2z1main.o:    imageutil.h asmasm.h jb2common.h jb2t4t6lapper.h jb2mqlapper.h mqcodec.h
+mqcodec.o:        imageutil.h asmasm.h mqcodec.h jb2debug.h
+t45codec.o:       imageutil.h asmasm.h jb2debug.h t45codec.h
 #getfilesize.o:    getfilesize.h //comment out by Shigetaka Ogawa
-imgcomp.o:        asmasm.h imgcomp.h ImageUtil.h
+imgcomp.o:        asmasm.h imgcomp.h imageutil.h

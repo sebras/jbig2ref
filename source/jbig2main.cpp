@@ -55,9 +55,9 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 #include	<stdio.h>
 #include	<stdlib.h>
 #include	<string.h>
-#include	"Jb2Common.h"
-#include	"ImageUtil.h"
-#include	"Jb2_Debug.h"
+#include	"jb2common.h"
+#include	"imageutil.h"
+#include	"jb2debug.h"
 
 
 int main( int argc, char **argv )

@@ -56,7 +56,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 #include	<stdio.h>
 #include	<stdlib.h>
 #include	<string.h>
-#include	"ImageUtil.h"
+#include	"imageutil.h"
 //#include	"Jb2_Debug.h"
 
 byte4	Dout4( byte4 *D_, byte4 Addr, byte4 Limit)

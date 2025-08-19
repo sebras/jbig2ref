@@ -50,54 +50,119 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 *************************************************************************/
 
 
-
-
-
 #include	<stdio.h>
 #include	<stdlib.h>
-#include	<string.h>
-#include	"Jb2Common.h"
-#include	"ImageUtil.h"
-#include	"Jb2_Debug.h"
+//#include	<math.h>
+//#include	<malloc.h>
+#include	"imageutil.h"
+#include	"jb2debug.h"
+#include	"t45codec.h"
 
 
-
-void Jb2_Debug_Print( char *fname, struct ImageChain_s *ImageChain, byte4 NumChain, uchar ColorExtFlag)
+byte4 *T45_Dec( struct StreamChain_s *str )
 {
-	struct	Image_s *rImage;
-	if(NumChain>=0){
-		ImageChain = ImageChainSearch( ImageChain, NumChain );
-		if(!ColorExtFlag){
-			rImage = (struct Image_s *)ImageCharToBit1(ImageChain->Image);
-			SaveBmp777(fname, rImage);
-			delete	[]	rImage->Pdata;
-			delete	rImage;
-		}
-		else
-			SaveBmp777(fname, ImageChain->Image);
+	uchar	ccc, numCmpts;
+	uchar	CmptsL;
+	ubyte4	num_Val;
+	byte4	*Col;
+	ubyte4	Run_Length;
+	ubyte4	i, kkk;
+
+	numCmpts = Ref_1Byte( str );
+	CmptsL   = Ref_1Byte( str );
+	num_Val      = (ubyte4)Ref_4Byte( str );
+	Col = new byte4 [num_Val*numCmpts];
+	if(CmptsL==1){
+		i=0;
+		do{
+			Run_Length = Ref_1Byte( str );
+			if(!Run_Length){
+				Run_Length = Ref_1Byte( str) ;
+				Run_Length<<=8;
+				Run_Length += (ubyte4)Ref_1Byte( str );
+			}
+			for(ccc=0 ; ccc<numCmpts ; ccc++ )
+				Col[i*numCmpts+ccc] = Ref_1Byte( str );
+			for( kkk=1 ; kkk<Run_Length ; kkk++){
+				for(ccc=0 ; ccc<numCmpts ; ccc++ )
+					Col[(i+kkk)*numCmpts+ccc] = Col[i*numCmpts+ccc];
+			}
+			i += Run_Length;
+		}while(i<num_Val);
 	}
+	else if(CmptsL==2){
+		i=0;
+		do{
+			Run_Length = Ref_1Byte( str );
+			if(!Run_Length){
+				Run_Length = Ref_1Byte( str) ;
+				Run_Length<<=8;
+				Run_Length += (ubyte4)Ref_1Byte( str );
+			}
+			for(ccc=0 ; ccc<numCmpts ; ccc++ )
+				Col[i*numCmpts+ccc] = Ref_2Byte( str );
+			for( kkk=1 ; kkk<Run_Length ; kkk++){
+				for(ccc=0 ; ccc<numCmpts ; ccc++ )
+					Col[(i+kkk)*numCmpts+ccc] = Col[i*numCmpts+ccc];
+			}
+			i += Run_Length;
+		}while(i<num_Val);
+	}
+	else if(CmptsL==4){
+		i=0;
+		do{
+			Run_Length = Ref_1Byte( str );
+			if(!Run_Length){
+				Run_Length = Ref_1Byte( str) ;
+				Run_Length<<=8;
+				Run_Length += (ubyte4)Ref_4Byte( str );
+			}
+			for(ccc=0 ; ccc<numCmpts ; ccc++ )
+				Col[i*numCmpts+ccc] = Ref_2Byte( str );
+			for( kkk=1 ; kkk<Run_Length ; kkk++){
+				for(ccc=0 ; ccc<numCmpts ; ccc++ )
+					Col[(i+kkk)*numCmpts+ccc] = Col[i*numCmpts+ccc];
+			}
+			i += Run_Length;
+		}while(i<num_Val);
+	}
+
+	return	Col;
 }
 
-void Jb2_Sym_Debug_Print( struct Jb2_ImageChain_s *ImageChain, byte4 ID, byte4 SegNo )
+struct StreamChain_s *T45_Enc( struct StreamChain_s *str, byte4 *Col, uchar numCmpts, uchar CmptsL, byte4 num_Val )
 {
-	struct	Image_s *rImage;
-	char	fname[256];
-	byte4	Counter00, Counter10;
+	uchar	ccc;
+	ubyte4	Run_Length=1;
+	byte4	i;
 
-	strcpy(fname, "ImageSym000Seg000");	
-	Counter10   = ID/10;
-	Counter00   = ID%10;
-	fname[0x09] = 0x30+Counter10;
-	fname[0x0a] = 0x30+Counter00;
-	Counter10   = SegNo/10;
-	Counter00   = SegNo%10;
-	fname[0x0f]=0x30+Counter10;
-	fname[0x10]=0x30+Counter00;
-	strcat(fname, ".bmp");
-	ImageChain = Jb2_ImageChainSearch( ImageChain, ID );
-	rImage = (struct Image_s *)ImageCharToBit1(ImageChain->Image);
-	SaveBmp777(fname, rImage);
-	delete	[]	rImage->Pdata;
-	delete	rImage;
+	str = Stream1ByteWrite( str,  numCmpts, str->buf_length );
+	str = Stream1ByteWrite( str,  CmptsL, str->buf_length );
+	str = Stream4ByteWrite( str,  num_Val, str->buf_length, BIG_ENDIAN );
+	if(CmptsL==1){
+		for( i=0 ; i<num_Val ;){
+			str = Stream1ByteWrite( str,  Run_Length, str->buf_length );
+			for(ccc=0 ; ccc<numCmpts ; ccc++ )
+				str = Stream1ByteWrite( str,  Col[i*numCmpts+ccc], str->buf_length );
+			i += Run_Length;
+		}
+	}
+	else if(CmptsL==2){
+		for( i=0 ; i<num_Val ; ){
+			str = Stream1ByteWrite( str,  Run_Length, str->buf_length );
+			for(ccc=0 ; ccc<numCmpts ; ccc++ )
+				str = Stream2ByteWrite( str,  Col[i*numCmpts+ccc], str->buf_length, BIG_ENDIAN );
+			i += Run_Length;
+		}
+	}
+	else if(CmptsL==4){
+		for( i=0 ; i<num_Val ; ){
+			str = Stream1ByteWrite( str,  Run_Length, str->buf_length );
+			for(ccc=0 ; ccc<numCmpts ; ccc++ )
+				str = Stream4ByteWrite( str,  Col[i*numCmpts+ccc], str->buf_length, BIG_ENDIAN );
+			i += Run_Length;
+		}
+	}
+
+	return	str;
 }
-

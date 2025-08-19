@@ -55,10 +55,10 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 #include	<math.h>
 #include	<string.h>
 #include	<malloc.h>
-#include	"ImageUtil.h"
-#include	"Jb2Common.h"
-#include	"Jb2_T4T6Lapper.h"
-#include	"Jb2_MQLapper.h"
+#include	"imageutil.h"
+#include	"jb2common.h"
+#include	"jb2t4t6lapper.h"
+#include	"jb2mqlapper.h"
 
 byte4 main(int argc, char **argv)
 {

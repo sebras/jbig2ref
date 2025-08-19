@@ -55,7 +55,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 #ifndef	_JB2COMMON_H_
 #define _JB2COMMON_H_
 
-#include	"ImageUtil.h"
+#include	"imageutil.h"
 
 
 enum JB2_SEGMENT_TYPE

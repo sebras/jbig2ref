@@ -54,13 +54,13 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 #include	<stdio.h>
 #include    <stdlib.h>
 #include    <string.h>
-#include	"ImageUtil.h"
-#include	"Jb2Common.h"
-#include	"T4T6codec.h"
-#include	"Jb2_MQLapper.h"
-#include	"Jb2_T4T6Lapper.h"
-#include	"T45_codec.h"
-#include	"Jb2_Debug.h"
+#include	"imageutil.h"
+#include	"jb2common.h"
+#include	"t4t6codec.h"
+#include	"jb2mqlapper.h"
+#include	"jb2t4t6lapper.h"
+#include	"t45codec.h"
+#include	"jb2debug.h"
 
 
 void Jbig2_ImageMarg(struct Image_s *S, struct Image_s *T, uchar CombOP, byte4 Cur_T, byte4 Cur_S, uchar RefCorner, uchar ColourExtFlag, byte4 *Col )

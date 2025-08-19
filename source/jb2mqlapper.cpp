@@ -54,11 +54,11 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 #include	<stdio.h>
 #include	<stdlib.h>
 #include	<string.h>
-#include	"ImageUtil.h"
-#include	"Jb2Common.h"
-#include	"Jb2_MQLapper.h"
-#include	"Jb2_Debug.h"
-#include	"Jb2_T4T6Lapper.h"
+#include	"imageutil.h"
+#include	"jb2common.h"
+#include	"jb2mqlapper.h"
+#include	"jb2debug.h"
+#include	"jb2t4t6lapper.h"
 
 
 

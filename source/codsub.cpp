@@ -54,8 +54,8 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 #include	<stdio.h>
 #include	<stdlib.h>
 #include	<string.h>
-#include	"T4T6codec.h"
-#include	"ImageUtil.h"
+#include	"t4t6codec.h"
+#include	"imageutil.h"
 
 struct StreamChain_s *T4T6Encmain( struct StreamChain_s *str, struct Image_s *Image, byte4 k_para, uchar coding, char RTC2_on )
 {
