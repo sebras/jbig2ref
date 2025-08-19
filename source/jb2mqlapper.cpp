@@ -409,6 +409,7 @@ struct	StreamChain_s *MQ_EncImage( struct Image_s *Image, struct StreamChain_s *
 	byte4	enc_dec=0, col1step, height;
 	uchar	*DD_, *D0_, *D1_, *D2_, *A12_, *A11_, *A10_, *A9_, *A8_, *A7_, *A6_, *A5_, *A4_, *A3_, *A2_, *A1_;
 	uchar	*D_ZERO;
+	uchar	LTP;
 
 	col1step = Image->col1step;
 	height = Image->height;
@@ -429,6 +430,74 @@ struct	StreamChain_s *MQ_EncImage( struct Image_s *Image, struct StreamChain_s *
 
 	//MQ Enc
 	if(TpGDon){
+		LTP=0;
+		D0_ = (uchar *)Image->data;
+		DD_ = D0_;
+		for(j=0 ; j<height ; j++ ){
+			if(j==0){       D2_ = D_ZERO;   D1_=D_ZERO;                                             }
+			else{           D2_ = D1_;              D1_=D0_;        D0_=&D0_[col1step];     }
+
+			if( (j+ATY1)<0)                         A1_= D_ZERO;
+			else if((j+ATY1)>=height)       A1_ = D_ZERO;
+			else                                            A1_= &DD_[(j+ATY1)*col1step];
+			if( (j+ATY2)<0)                         A2_= D_ZERO;
+			else if((j+ATY2)>=height)       A2_ = D_ZERO;
+			else                                            A2_= &DD_[(j+ATY2)*col1step];
+			if( (j+ATY3)<0)                         A3_= D_ZERO;
+			else if((j+ATY3)>=height)       A3_ = D_ZERO;
+			else                                            A3_= &DD_[(j+ATY3)*col1step];
+			if( (j+ATY4)<0)                         A4_= D_ZERO;
+			else if((j+ATY4)>=height)       A4_ = D_ZERO;
+			else                                            A4_= &DD_[(j+ATY4)*col1step];
+			if( (j+ATY5)<0)                         A5_= D_ZERO;
+			else if((j+ATY5)>=height)       A5_ = D_ZERO;
+			else                                            A5_= &DD_[(j+ATY5)*col1step];
+			if( (j+ATY6)<0)                         A6_= D_ZERO;
+			else if((j+ATY6)>=height)       A6_ = D_ZERO;
+			else                                            A6_= &DD_[(j+ATY6)*col1step];
+			if( (j+ATY7)<0)                         A7_= D_ZERO;
+			else if((j+ATY7)>=height)       A7_ = D_ZERO;
+			else                                            A7_= &DD_[(j+ATY7)*col1step];
+			if( (j+ATY8)<0)                         A8_= D_ZERO;
+			else if((j+ATY8)>=height)       A8_ = D_ZERO;
+			else                                            A8_= &DD_[(j+ATY8)*col1step];
+			if( (j+ATY9)<0)                         A9_= D_ZERO;
+			else if((j+ATY9)>=height)       A9_ = D_ZERO;
+			else                                            A9_= &DD_[(j+ATY9)*col1step];
+			if( (j+ATY10)<0)                        A10_= D_ZERO;
+			else if((j+ATY10)>=height)      A10_ = D_ZERO;
+			else                                            A10_= &DD_[(j+ATY10)*col1step];
+			if( (j+ATY11)<0)                        A11_= D_ZERO;
+			else if((j+ATY11)>=height)      A11_ = D_ZERO;
+			else                                            A11_= &DD_[(j+ATY11)*col1step];
+			if( (j+ATY12)<0)                        A12_= D_ZERO;
+			else if((j+ATY12)>=height)      A12_ = D_ZERO;
+			else                                            A12_= &DD_[(j+ATY12)*col1step];
+
+			switch(Template){
+				case 0: CX=0xc395;      break;
+				case 1: CX=0x0795;      break;
+				case 2: CX=0x0271;      break;
+				default:CX=0x02c5;      break;
+			}
+
+			i = 0;
+			str = Enc_MQ(str, codec, D0_[i], CX, 0);
+			LTP ^= D0_[i];
+			if (!LTP){
+				for(i=0 ; i<(Image->tbx1-Image->tbx0) ; i++ ){
+					CX = CX_Encode( j, i, Image->width,  Image, D2_, D1_, D0_, Template, ExtTemplate, ATX1, ATX2, ATX3, ATX4, ATX5, ATX6, ATX7, ATX8, ATX9, ATX10, ATX11, ATX12, A1_, A2_, A3_, A4_, A5_, A6_, A7_, A8_, A9_, A10_, A11_, A12_);
+#if jbIG2_DEBUG02
+					printf("Enc_MQ, %d, %d\n",CX, D0_[i]);
+#endif
+					str = Enc_MQ(str, codec, D0_[i], CX, DebugF );
+				}
+			}
+			else{
+				for(i=0 ; i<(Image->tbx1-Image->tbx0) ; i++ )
+					D0_[i] = D1_[i];
+			}
+		}
 	}
 	else{
 		D0_ = (uchar *)Image->data;
