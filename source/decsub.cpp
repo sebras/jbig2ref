@@ -81,7 +81,7 @@ struct	Image_s *T4T6DecMain( struct Image_s *Image, struct StreamChain_s *str, u
 		result = 0;
 		Image = NULL;
 		while(result!=RTC){
-			DecLine( codec, str, Huff );	/*�Pline decode*/
+			DecLine( codec, str, Huff );	/*１line decode*/
 			ImageD = Put_LineData( ImageD, lsbmsbFirst, codec );
 			result = CheckRTC( codec, str, Huff, lsbmsbFirst );
 		}
@@ -235,7 +235,7 @@ byte4 DecMRLine( struct T4T6Codec_s *codec, struct StreamChain_s *str, struct Hu
 		case PASS:
 			DSetColor( color, b2, codec );
 #if T4T6_DEBUG01
-			printf(",[PASS a0=%d b1=%d b2=%d]\n",a0,b1,b2);
+			printf(",[PASS a0=%d b1=%d b2=%d]¥n",a0,b1,b2);
 #endif
 			break;
 		case HORZ:
@@ -257,12 +257,12 @@ byte4 DecMRLine( struct T4T6Codec_s *codec, struct StreamChain_s *str, struct Hu
 #endif
 			}
 #if T4T6_DEBUG01
-			printf("\n");
+			printf("¥n");
 #endif
 			break;
 		case V0: 
 #if T4T6_DEBUG01
-			printf(",[V0 a0=%d b1=%d b2=%d]\n",a0,b1,b2);
+			printf(",[V0 a0=%d b1=%d b2=%d]¥n",a0,b1,b2);
 #endif
 			tempD = (MRC - V0);
 			b1= b1 + (MRC - V0);
@@ -271,7 +271,7 @@ byte4 DecMRLine( struct T4T6Codec_s *codec, struct StreamChain_s *str, struct Hu
 			break;
 		case VL1:
 #if T4T6_DEBUG01
-			printf(",[VL1 a0=%d b1=%d b2=%d]\n",a0,b1,b2);
+			printf(",[VL1 a0=%d b1=%d b2=%d]¥n",a0,b1,b2);
 #endif
 			tempD = (MRC - V0);
 			b1= b1 + (MRC - V0);
@@ -280,7 +280,7 @@ byte4 DecMRLine( struct T4T6Codec_s *codec, struct StreamChain_s *str, struct Hu
 			break;
 		case VL2:
 #if T4T6_DEBUG01
-			printf(",[VL2 a0=%d b1=%d b2=%d]\n",a0,b1,b2);
+			printf(",[VL2 a0=%d b1=%d b2=%d]¥n",a0,b1,b2);
 #endif
 			tempD = (MRC - V0);
 			b1= b1 + (MRC - V0);
@@ -289,7 +289,7 @@ byte4 DecMRLine( struct T4T6Codec_s *codec, struct StreamChain_s *str, struct Hu
 			break;
 		case VL3:
 #if T4T6_DEBUG01
-			printf(",[VL3 a0=%d b1=%d b2=%d]\n",a0,b1,b2);
+			printf(",[VL3 a0=%d b1=%d b2=%d]¥n",a0,b1,b2);
 #endif
 			tempD = (MRC - V0);
 			b1= b1 + (MRC - V0);
@@ -298,7 +298,7 @@ byte4 DecMRLine( struct T4T6Codec_s *codec, struct StreamChain_s *str, struct Hu
 			break;
 		case VR1:
 #if T4T6_DEBUG01
-			printf(",[VR1 a0=%d b1=%d b2=%d]\n",a0,b1,b2);
+			printf(",[VR1 a0=%d b1=%d b2=%d]¥n",a0,b1,b2);
 #endif
 			tempD = (MRC - V0);
 			b1= b1 + (MRC - V0);
@@ -307,7 +307,7 @@ byte4 DecMRLine( struct T4T6Codec_s *codec, struct StreamChain_s *str, struct Hu
 			break;
 		case VR2:
 #if T4T6_DEBUG01
-			printf(",[VR2 a0=%d b1=%d b2=%d]\n",a0,b1,b2);
+			printf(",[VR2 a0=%d b1=%d b2=%d]¥n",a0,b1,b2);
 #endif
 			tempD = (MRC - V0);
 			b1= b1 + (MRC - V0);
@@ -316,7 +316,7 @@ byte4 DecMRLine( struct T4T6Codec_s *codec, struct StreamChain_s *str, struct Hu
 			break;
 		case VR3:
 #if T4T6_DEBUG01
-			printf(",[VR3 a0=%d b1=%d b2=%d]\n",a0,b1,b2);
+			printf(",[VR3 a0=%d b1=%d b2=%d]¥n",a0,b1,b2);
 #endif
 			tempD = (MRC - V0);
 			b1= b1 + (MRC - V0);
@@ -422,8 +422,8 @@ byte4	CheckFill_EOL(struct T4T6Codec_s *codec, struct StreamChain_s *str, struct
 				break;
 			ZeroCnt++;
 		}
-		//EOL�i"0000 0000 0001")
-		//ZeroCnt>11 FILL�B
+		//EOL（"0000 0000 0001")
+		//ZeroCnt>11 FILL。
 		if(ZeroCnt >= 11) {
 			if(codec->mode == MR)//MR
 				codec->ddim = Ref_1Bit(str);

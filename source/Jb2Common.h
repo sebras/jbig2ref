@@ -128,9 +128,9 @@ static uchar DefaultColorSet[96]={
 
 
 /***********************************************************************************************************************/
-/*7.4.2.1参照 "SymbolDictionary" ***************************************************************************************/
+/*7.4.2.1蜿ら�ｧ "SymbolDictionary" ***************************************************************************************/
 /***********************************************************************************************************************/
-//7.4.2.1.1参照 "SymbolDictionaryFlags"
+//7.4.2.1.1蜿ら�ｧ "SymbolDictionaryFlags"
 //#define	Sdr_Template				0x1000
 //#define	Sd_Template					0x0c00
 //#define	Bitmap_CodingContextRetain	0x0200
@@ -441,10 +441,10 @@ typedef	struct	GenericRegionSegment_s
 	byte4	SegmentDataLength;
 
 	ubyte4	RegionSegmentBitmapWidth;		//RegionSegmentInfoField  Common in the all Region Segment ISO/IEC 14492 7.4.1(P50)
-	ubyte4	RegionSegmentBitmapHeight;		//RegionSegmentInfoField　Region
-	ubyte4	RegionSegmentXlocation;			//RegionSegmentInfoField　Region
-	ubyte4	RegionSegmentYlocation;			//RegionSegmentInfoField　Region
-	uchar	ExternalCombinationOperator;	//RegionSegmentInfoField　Region
+	ubyte4	RegionSegmentBitmapHeight;		//RegionSegmentInfoField縲Region
+	ubyte4	RegionSegmentXlocation;			//RegionSegmentInfoField縲Region
+	ubyte4	RegionSegmentYlocation;			//RegionSegmentInfoField縲Region
+	uchar	ExternalCombinationOperator;	//RegionSegmentInfoField縲Region
 	uchar	MMR;
 	uchar	ExtTemplate;
 	uchar	Template;

@@ -104,7 +104,7 @@ struct StreamChain_s *Enc_MQ(struct StreamChain_s *str, struct	mqcodec_s *codec,
 
 #if 0
 	if(DebugF)
-		printf("%d,%d,%d,%d,%d\n",CX, index, Qe, codec->Areg, Di);
+		printf("%d,%d,%d,%d,%dÂ¥n",CX, index, Qe, codec->Areg, Di);
 #endif
 
 
@@ -148,7 +148,7 @@ uchar Dec_MQ( struct StreamChain_s *str, struct mqcodec_s *codec, byte4 CX, byte
 	uchar	Di;
 	uchar	MPS_D;
 
-	/*********ƒƒCƒ“ƒ‹[ƒ`ƒ“***********************************************/
+	/*********ãƒ¡ã‚¤ãƒ³ãƒ«ãƒ¼ãƒãƒ³***********************************************/
 	index = codec->index[ CX ]&0x7f;
 	MPS_D = codec->index[ CX ]&0x80;
 	Qe =  QeIndexTable[index] &0xffff ;
@@ -161,7 +161,7 @@ uchar Dec_MQ( struct StreamChain_s *str, struct mqcodec_s *codec, byte4 CX, byte
 	codec->Areg -= Qe;
 	if(Chigh < Qe ){
 		if (codec->Areg >= Qe) {
-			codec->Areg = Qe;															// D1@LPS
+			codec->Areg = Qe;															// D1ã€€LPS
 			Di = MPS_D ^ 0x80 ;
 			codec->index[ CX ] = (uchar)(QeIndexTable[index]>>24);
 			codec->index[ CX ] ^= MPS_D;
@@ -176,7 +176,7 @@ uchar Dec_MQ( struct StreamChain_s *str, struct mqcodec_s *codec, byte4 CX, byte
 		codec->Creg -= (ubyte4)((Qe<<16)&0xffff0000);
 		if( !(codec->Areg&0x8000) ){
 			if (codec->Areg < Qe){
-				Di = MPS_D ^ 0x80;														// D2@LPS
+				Di = MPS_D ^ 0x80;														// D2ã€€LPS
 				codec->index[ CX ] = (uchar)(((QeIndexTable[index]>>24)&0xff)^MPS_D);
 			}
 			else{
@@ -196,7 +196,7 @@ uchar Dec_MQ( struct StreamChain_s *str, struct mqcodec_s *codec, byte4 CX, byte
 	}
 #if 0
 	if(DebugF)
-		printf("%d\n",(Di==0? 0:1) );
+		printf("%dÂ¥n",(Di==0? 0:1) );
 #endif
 
 	return (Di==0? 0:1);
@@ -217,9 +217,9 @@ struct StreamChain_s *MQ_flush(struct mqcodec_s *codec, struct StreamChain_s *st
 {
 	MQ_setbits(codec);
 	codec->Creg <<= codec->ctreg;
-	str = MQ_ByteOut(codec, str);		//OutB_buf@Creg(26-CTreg`19-CTreg) go to OutB_buf.
+	str = MQ_ByteOut(codec, str);		//OutB_bufã€€Creg(26-CTregã€œ19-CTreg) go to OutB_buf.
 	codec->Creg <<= codec->ctreg;
-	str = MQ_ByteOut(codec, str);		//OutB_buf  Creg(18-CTreg`11-CTreg) go to OutB_buf.
+	str = MQ_ByteOut(codec, str);		//OutB_buf  Creg(18-CTregã€œ11-CTreg) go to OutB_buf.
 	if (codec->B_buf != 0xff){
 		codec->Creg <<= codec->ctreg;
 		str = MQ_ByteOut(codec, str);
@@ -244,7 +244,7 @@ struct StreamChain_s *MQ_ByteOut(struct mqcodec_s *codec, struct StreamChain_s *
 
 	if(str->cur_p == str->buf_length){
 		if( NULL == (str=StreamChainMake(str, str->buf_length, str->stream_type)) ){
-			printf("[mqenc_byteout::StreamChainMake] str create error\n");
+			printf("[mqenc_byteout::StreamChainMake] str create errorÂ¥n");
 			return	NULL;
 		}
 	}

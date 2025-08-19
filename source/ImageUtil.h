@@ -147,7 +147,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 #define	TagPaddingData			0xea1c
 
 
-//PixelFormat 0xC93C‚ªŒ‡”Ô
+//PixelFormat 0xC93CãŒæ¬ ç•ª
 #define	PixFmt1								0x24C3DD6F
 #define	PixFmt2								0x034EFE4B
 #define	PixFmt3								0xB1853D77
