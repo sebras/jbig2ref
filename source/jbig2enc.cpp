@@ -123,7 +123,8 @@ struct StreamChain_s *SegmentEncode( struct StreamChain_s *str, struct Jbig2Para
 		switch(Seg[j].SegmentType){
 		case SYMBOL_DICTIONARY:
 			Saddr = str->cur_p;
-			str = SymbolDictionarySegmentEnc( Seg[j].SymbolDic, ImageSym, str, Huff, codec, &SymbolCount, PageFlag );
+			if (Seg[j].SymbolDic)
+				str = SymbolDictionarySegmentEnc( Seg[j].SymbolDic, ImageSym, str, Huff, codec, &SymbolCount, PageFlag );
 			Eaddr = str->cur_p;
 			DataPartLength = Eaddr-Saddr;
 			str->cur_p=Saddr-4;
