@@ -66,7 +66,7 @@ int main( int argc, char **argv )
 	byte4	width, height;
 	byte4	buf_length;
 	FILE	*fp;
-	char	*fname1, *fname2, *fname4, *fname3, *fileForm1, *fileForm2, *fname_ini, PageCounter=0, Counter10, Counter00;
+	char	*fname1, *fname2, *fname4, *fname3, *fileForm1, *fileForm2, *fname_ini, PageCounter=0, Counter10, Counter00, *period;
 	char	encdec;
 	struct	StreamChain_s *str;
 	struct	Jbig2Parameter_s *Jb2Param;
@@ -115,7 +115,14 @@ int main( int argc, char **argv )
 	while(i<argc){
 		if( (!strcmp(argv[i],"-i")) ) {
 			strcpy(fname1,argv[i+1]);
-			strcpy(fname3,argv[i+1]);
+			period = strrchr(fname1, '.');
+			if (period && strlen(period + 1) == 3 && period[1] == 'b' && period[2] == 'm' && period[3] == 'p')
+				*period = '\0';
+			if (period && strlen(period + 1) == 3 && period[1] == 't' && period[2] == 'i' && period[3] == 'f')
+				*period = '\0';
+			if (period && strlen(period + 1) == 3 && period[1] == 'j' && period[2] == 'b' && period[3] == '2')
+				*period = '\0';
+			strcpy(fname3,fname1);
 			i+=2;
 		}
 		else if( (!strcmp(argv[i],"-f")) ) {
@@ -124,7 +131,15 @@ int main( int argc, char **argv )
 		}
 		else if( (!strcmp(argv[i],"-o")) ) {
 			strcpy(fname2,argv[i+1]);
-			strcpy(fname4,argv[i+1]);
+			period = strrchr(fname2, '.');
+			if (period && strlen(period + 1) == 3 && period[1] == 'b' && period[2] == 'm' && period[3] == 'p')
+				*period = '\0';
+			if (period && strlen(period + 1) == 3 && period[1] == 't' && period[2] == 'i' && period[3] == 'f')
+				*period = '\0';
+			if (period && strlen(period + 1) == 3 && period[1] == 'j' && period[2] == 'b' && period[3] == '2')
+				*period = '\0';
+			strcpy(fname4,fname2);
+
 			i+=2;
 		}
 		else if( (!strcmp(argv[i],"-F")) ) {
