@@ -1,0 +1,4 @@
+source/imgcomp
+source/jbig2
+test/*.bmp
+test/*.jb2
